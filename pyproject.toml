@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-query-language"
+version = "1.0.0"
+description = "PQL: a short, math-like language that compiles to full, deterministic plain-English prompts for AI models"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[project.scripts]
+pql = "pql:main"
+
+[tool.setuptools]
+packages = ["pql"]
+
+[tool.setuptools.package-data]
+pql = ["stdlib.json"]

@@ -1,0 +1,10 @@
+{"name": "starter", "tests": [
+ {"name": "for-each review compiles", "pql": "∀ f ∈ @src/*.py : REV(f)[bugs, sev≥high] → table", "check": "compiles", "value": ""},
+ {"name": "severity reaches the prompt", "pql": "∀ f ∈ @src/*.py : REV(f)[bugs, sev≥high] → table", "check": "has", "value": "high"},
+ {"name": "ASCII means the same as math", "pql": "each f in @src/*.py : review(f)[sev>=high] -> table", "check": "same", "value": "∀ f ∈ @src/*.py : REV(f)[sev≥high] → table"},
+ {"name": "tidy form", "pql": "summarize(@a.md) |> simplify", "check": "tidy", "value": "SUM(@a.md) ▷ SIMP"},
+ {"name": "compose runs right to left", "pql": "SIMP ∘ SUM(@notes.md)", "check": "steps", "value": "SUM ▷ SIMP"},
+ {"name": "unknown verb is an error", "pql": "REVU(@x)", "check": "error", "value": "did you mean REV"},
+ {"name": "unknown modifier warns", "pql": "SUM(@a)[mood=happy]", "check": "warns", "value": ""},
+ {"name": "short prompt stays short", "pql": "SUM(@a.md)[len≤100w]", "check": "tokens≤", "value": "120"}
+]}

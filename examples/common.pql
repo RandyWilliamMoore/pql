@@ -1,0 +1,7 @@
+-- Shared macros and start-up rules for a coding assistant. Other files bring the macros in with USE "common.pql".
+CHECKIN ≜ LIVE ▷ READ["notes.md"]
+SAFEEDIT(x) ≜ BACKUP(x) ▷ FIX(x) ▷ TEST
+FINISH ≜ SETTLE ▷ TELL[len≤5l]
+START ⊢ □ CHECKIN ▷ GOAL["leave the project better than you found it"]
+K5 ⊢ "a change is done" ⇒ □ FINISH
+K6 ⊢ "a file must change" ⇒ □ SAFEEDIT(_)

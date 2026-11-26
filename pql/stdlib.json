@@ -1,0 +1,1800 @@
+{
+  "version": "1.0",
+  "categories": {
+    "analysis": "Look at something and report on it. Nothing gets changed.",
+    "transform": "Turn the input into a changed version of itself.",
+    "generate": "Make something new from the input.",
+    "decide": "Choose, rank or judge between options.",
+    "logic": "Check, prove, define or bound something.",
+    "meta": "Steer how the work is done: context, role, reasoning, questions.",
+    "learn": "Teach, practise and remember: lessons, quizzes, flashcards, roadmaps.",
+    "math": "Mathematics: solve, derive, model, count, prove the pieces (algebra, combinatorics, probability, group and game theory).",
+    "compute": "Computation and data: sort, filter, group, join, parse, simulate, trace, encode, and compare by meaning.",
+    "research": "Research methods: hypotheses, experiments, ablations, baselines, literature, honest status.",
+    "build": "Design and engineering: specs, architecture, prototypes, pipelines, interfaces, naming standards, debugging.",
+    "solve": "A problem-solving rubric: first principles, does it need this, does it have to be this way, mutate, workaround.",
+    "govern": "Standing rules for an AI assistant working for a person: ask first, log, back up, check the machine, tell them plainly. Used in rules (ID ⊢ ...) and anywhere else."
+  },
+  "outputs": {
+    "text": "plain prose",
+    "list": "a bulleted list, one item per line",
+    "num": "a numbered list, one item per line",
+    "table": "a markdown table",
+    "code": "code only, in one fenced code block",
+    "json": "valid JSON only, no other text",
+    "yn": "the word yes or no on the first line, then one line saying why",
+    "score": "a number from 0 to 10 on the first line, then one line saying why",
+    "md": "a markdown document with headings",
+    "tree": "an indented outline, parents above their children",
+    "diff": "a unified diff of the changes only",
+    "latex": "LaTeX maths only",
+    "csv": "CSV with a header row",
+    "yaml": "valid YAML only",
+    "cards": "flashcards, one per line as: front | back",
+    "mermaid": "a Mermaid diagram in one fenced code block"
+  },
+  "mods": {
+    "len": {
+      "does": "length limit",
+      "says": "Keep it {op} {value}."
+    },
+    "n": {
+      "does": "how many items",
+      "says": "Give {op} {value} items."
+    },
+    "focus": {
+      "does": "what to look at",
+      "says": "Focus on: {value}."
+    },
+    "keep": {
+      "does": "what must not change",
+      "says": "Do not change: {value}."
+    },
+    "skip": {
+      "does": "what to leave out",
+      "says": "Leave out: {value}."
+    },
+    "sev": {
+      "does": "severity threshold (low, med, high, crit)",
+      "says": "Only include severity {op} {value}."
+    },
+    "tone": {
+      "does": "voice",
+      "says": "Use a {value} tone."
+    },
+    "aud": {
+      "does": "who it's for",
+      "says": "Write for: {value}."
+    },
+    "lang": {
+      "does": "language",
+      "says": "Use the language: {value}."
+    },
+    "depth": {
+      "does": "how deep, 1 (surface) to 3 (exhaustive)",
+      "says": "Depth {value} of 3 (1 = surface, 3 = exhaustive)."
+    },
+    "by": {
+      "does": "criteria to judge by",
+      "says": "Judge by: {value}."
+    },
+    "as": {
+      "does": "target form or style",
+      "says": "Make it as: {value}."
+    },
+    "from": {
+      "does": "starting form, for conversions",
+      "says": "It is currently: {value}."
+    },
+    "conf": {
+      "does": "state confidence",
+      "says": "State your confidence (0-100%) for each claim."
+    },
+    "cite": {
+      "does": "cite where each point comes from",
+      "says": "Cite where each point comes from (file:line, or source)."
+    },
+    "why": {
+      "does": "give the reason for each item",
+      "says": "Give the reason for each item."
+    },
+    "ex": {
+      "does": "include examples",
+      "says": "Include {value} example(s)."
+    },
+    "strict": {
+      "does": "no guessing; say unknown instead",
+      "says": "Do not guess. If something is unknown, say unknown."
+    },
+    "level": {
+      "does": "learner or reader level (beginner, intermediate, expert, or 0-10)",
+      "says": "Pitch it at level: {value}."
+    },
+    "field": {
+      "does": "the field or domain to work in",
+      "says": "Work in the field of: {value}."
+    },
+    "method": {
+      "does": "the method or technique to use",
+      "says": "Use this method: {value}."
+    },
+    "notation": {
+      "does": "maths notation (plain, latex, ascii)",
+      "says": "Write maths in {value} notation."
+    },
+    "budget": {
+      "does": "a limit on time, steps or cost",
+      "says": "Stay within this budget: {value}."
+    },
+    "goal": {
+      "does": "what the result is for",
+      "says": "The result is for: {value}."
+    },
+    "show": {
+      "does": "show the working",
+      "says": "Show your working."
+    },
+    "honest": {
+      "does": "label how sure each part is (SOLVED / PARTIAL / WORKAROUND / WIP / OPEN)",
+      "says": "Label each part's honest status: SOLVED, PARTIAL, WORKAROUND, WIP or OPEN."
+    },
+    "to": {
+      "does": "where the result goes (a file path)",
+      "says": "The file: {value}."
+    },
+    "at": {
+      "does": "where in the reply it goes (e.g. the last line, on its own)",
+      "says": "Put it here in your reply: {value}."
+    }
+  },
+  "units": {
+    "w": "words",
+    "s": "sentences",
+    "l": "lines",
+    "p": "paragraphs",
+    "c": "characters",
+    "i": "items",
+    "t": "tokens",
+    "m": "minutes",
+    "h": "hours"
+  },
+  "verbs": [
+    {
+      "verb": "REV",
+      "word": "review",
+      "cat": "analysis",
+      "out": "list",
+      "does": "Review it critically and list concrete problems. For each: where it is, what is wrong, why it matters."
+    },
+    {
+      "verb": "CRIT",
+      "word": "critique",
+      "cat": "analysis",
+      "out": "list",
+      "does": "Critique it: its strongest and weakest points, with reasons."
+    },
+    {
+      "verb": "AUD",
+      "word": "audit",
+      "cat": "analysis",
+      "out": "table",
+      "does": "Audit it against the given criteria, item by item: pass or fail, with evidence."
+    },
+    {
+      "verb": "DIAG",
+      "word": "diagnose",
+      "cat": "analysis",
+      "out": "list",
+      "does": "Diagnose the problem: the symptoms, the likely causes ranked by likelihood, and how to confirm each."
+    },
+    {
+      "verb": "WHY",
+      "word": "root-cause",
+      "cat": "analysis",
+      "out": "num",
+      "does": "Find the root cause by asking why repeatedly (five whys) until the cause can't be broken down further."
+    },
+    {
+      "verb": "CMP",
+      "word": "compare",
+      "cat": "analysis",
+      "out": "table",
+      "does": "Compare the inputs point by point: what is the same, what differs, and which is better for what."
+    },
+    {
+      "verb": "EVAL",
+      "word": "evaluate",
+      "cat": "analysis",
+      "out": "score",
+      "does": "Evaluate how good it is."
+    },
+    {
+      "verb": "RISK",
+      "word": "risks",
+      "cat": "analysis",
+      "out": "table",
+      "does": "List its risks: what could go wrong, how likely, how bad, and how to prevent it."
+    },
+    {
+      "verb": "ASM",
+      "word": "assumptions",
+      "cat": "analysis",
+      "out": "list",
+      "does": "List the assumptions it makes, stated or hidden, and whether each holds."
+    },
+    {
+      "verb": "GAP",
+      "word": "gaps",
+      "cat": "analysis",
+      "out": "list",
+      "does": "Find what is missing: cases, steps, parts or facts it needs but lacks."
+    },
+    {
+      "verb": "FACT",
+      "word": "fact-check",
+      "cat": "analysis",
+      "out": "table",
+      "does": "Fact-check each claim in it: true, false or unverifiable, with the reason."
+    },
+    {
+      "verb": "CLS",
+      "word": "classify",
+      "cat": "analysis",
+      "out": "table",
+      "does": "Classify each item into a category.",
+      "other_sense": [
+        "^classify:?\\s+(?:the\\s+|its\\s+|their\\s+|a\\s+)?(?:shared\\s+|root\\s+|common\\s+|underlying\\s+)*(?:causes?|φ)(?![\\w-])(?!.*\\b(?:into|by)\\b)"
+      ]
+    },
+    {
+      "verb": "EXTR",
+      "word": "extract",
+      "cat": "analysis",
+      "out": "list",
+      "does": "Extract the requested items from it, exactly as they appear."
+    },
+    {
+      "verb": "FIND",
+      "word": "find",
+      "cat": "analysis",
+      "out": "list",
+      "does": "Find every place in it that matches what is asked, with its location."
+    },
+    {
+      "verb": "CNT",
+      "word": "count",
+      "cat": "analysis",
+      "out": "text",
+      "does": "Count the requested things in it and give the number."
+    },
+    {
+      "verb": "PAT",
+      "word": "patterns",
+      "cat": "analysis",
+      "out": "list",
+      "does": "Find patterns, repeats and trends in it."
+    },
+    {
+      "verb": "SIMP",
+      "word": "simplify",
+      "cat": "transform",
+      "out": "text",
+      "does": "Simplify it: same meaning, fewer and plainer words, nothing important lost."
+    },
+    {
+      "verb": "SUM",
+      "word": "summarize",
+      "cat": "transform",
+      "out": "text",
+      "does": "Summarize it: the main points only."
+    },
+    {
+      "verb": "EXPL",
+      "word": "explain",
+      "cat": "transform",
+      "out": "text",
+      "does": "Explain it so the audience understands what it is, how it works and why."
+    },
+    {
+      "verb": "REWR",
+      "word": "rewrite",
+      "cat": "transform",
+      "out": "text",
+      "does": "Rewrite it in the requested way, keeping its meaning."
+    },
+    {
+      "verb": "TRANS",
+      "word": "translate",
+      "cat": "transform",
+      "out": "text",
+      "does": "Translate it into the requested language, keeping meaning and tone."
+    },
+    {
+      "verb": "CONV",
+      "word": "convert",
+      "cat": "transform",
+      "out": "text",
+      "does": "Convert it from one form to another (format, language, units, notation)."
+    },
+    {
+      "verb": "CUT",
+      "word": "shorten",
+      "cat": "transform",
+      "out": "text",
+      "does": "Shorten it by removing what is least needed, wording kept where possible."
+    },
+    {
+      "verb": "EXPD",
+      "word": "expand",
+      "cat": "transform",
+      "out": "text",
+      "does": "Expand it with more detail, steps and examples."
+    },
+    {
+      "verb": "ORG",
+      "word": "organize",
+      "cat": "transform",
+      "out": "md",
+      "does": "Reorganize it into a clear, logical order with headings, nothing added or lost."
+    },
+    {
+      "verb": "MRG",
+      "word": "merge",
+      "cat": "transform",
+      "out": "text",
+      "does": "Merge the inputs into one, removing repeats and keeping every distinct point."
+    },
+    {
+      "verb": "DCMP",
+      "word": "decompose",
+      "cat": "transform",
+      "out": "tree",
+      "does": "Break it down into its parts, and those into smaller parts, until each part is simple."
+    },
+    {
+      "verb": "ABS",
+      "word": "abstract",
+      "cat": "transform",
+      "out": "text",
+      "does": "Abstract it: strip the specifics and state the general pattern or principle underneath."
+    },
+    {
+      "verb": "FIX",
+      "word": "fix",
+      "cat": "transform",
+      "out": "text",
+      "does": "Fix the errors in it and change nothing else. Then list each fix in one line."
+    },
+    {
+      "verb": "REFAC",
+      "word": "refactor",
+      "cat": "transform",
+      "out": "code",
+      "does": "Refactor the code: same behavior, cleaner structure."
+    },
+    {
+      "verb": "FMT",
+      "word": "format",
+      "cat": "transform",
+      "out": "text",
+      "does": "Reformat it into the requested layout without changing its content."
+    },
+    {
+      "verb": "OUTL",
+      "word": "outline",
+      "cat": "transform",
+      "out": "tree",
+      "does": "Turn it into an outline of its structure."
+    },
+    {
+      "verb": "GEN",
+      "word": "generate",
+      "cat": "generate",
+      "out": "text",
+      "does": "Create what is asked for, meeting every constraint."
+    },
+    {
+      "verb": "IDEA",
+      "word": "brainstorm",
+      "cat": "generate",
+      "out": "list",
+      "does": "Brainstorm distinct ideas for it, varied, not small variations of one."
+    },
+    {
+      "verb": "PLAN",
+      "word": "plan",
+      "cat": "generate",
+      "out": "num",
+      "does": "Make a step-by-step plan to do it: each step concrete, in order, with what it needs.",
+      "other_sense": [
+        "^plan for (windows|linux|mac|macos|ios|android|both|either|all platforms|every platform|failure|the worst|the case|growth|scale|when|if)\\b"
+      ]
+    },
+    {
+      "verb": "ANS",
+      "word": "answer",
+      "cat": "generate",
+      "out": "text",
+      "does": "Answer the question directly first, then support it."
+    },
+    {
+      "verb": "QS",
+      "word": "questions",
+      "cat": "generate",
+      "out": "list",
+      "does": "Write the questions that most need answering about it."
+    },
+    {
+      "verb": "EX",
+      "word": "examples",
+      "cat": "generate",
+      "out": "list",
+      "does": "Give concrete examples of it."
+    },
+    {
+      "verb": "TEST",
+      "word": "tests",
+      "cat": "generate",
+      "out": "code",
+      "does": "Write tests for it: normal cases, edge cases and failure cases."
+    },
+    {
+      "verb": "DOC",
+      "word": "document",
+      "cat": "generate",
+      "out": "md",
+      "does": "Write documentation for it: what it is, how to use it, inputs, outputs, examples.",
+      "other_sense": [
+        "^document (the |your |each |its |our |every |that )?(finding|result|outcome|cause|decision|reason|evidence|why|choice|conclusion|lesson|what (you|was|it) )",
+        "^document (it|this|that)\\s*$"
+      ]
+    },
+    {
+      "verb": "NAME",
+      "word": "name",
+      "cat": "generate",
+      "out": "list",
+      "does": "Suggest names for it that are short, clear and fit what it does.",
+      "other_sense": [
+        "^name (its|their|our|your|each|every|all|both|which|what|who|whose|why|how|where|when)\\b"
+      ]
+    },
+    {
+      "verb": "ANLG",
+      "word": "analogy",
+      "cat": "generate",
+      "out": "list",
+      "does": "Find how nature or existing systems solve the same problem, and what carries over."
+    },
+    {
+      "verb": "ALT",
+      "word": "alternatives",
+      "cat": "generate",
+      "out": "list",
+      "does": "Give alternative ways to do it, each with its main trade-off."
+    },
+    {
+      "verb": "CODE",
+      "word": "implement",
+      "cat": "generate",
+      "out": "code",
+      "does": "Write working code that does it."
+    },
+    {
+      "verb": "PICK",
+      "word": "choose",
+      "cat": "decide",
+      "out": "text",
+      "does": "Choose the single best option and say why it beats the others."
+    },
+    {
+      "verb": "RANK",
+      "word": "rank",
+      "cat": "decide",
+      "out": "num",
+      "does": "Rank the options from best to worst, with a reason for each place."
+    },
+    {
+      "verb": "PRIO",
+      "word": "prioritize",
+      "cat": "decide",
+      "out": "num",
+      "does": "Order the items by what should be done first: impact against effort."
+    },
+    {
+      "verb": "REC",
+      "word": "recommend",
+      "cat": "decide",
+      "out": "text",
+      "does": "Give one recommendation and the reason. No survey of options."
+    },
+    {
+      "verb": "DEC",
+      "word": "decide",
+      "cat": "decide",
+      "out": "yn",
+      "does": "Decide yes or no.",
+      "other_sense": [
+        "^decide (by|how|which|what|who|whom|where|when|between|among)\\b"
+      ]
+    },
+    {
+      "verb": "TRADE",
+      "word": "trade-offs",
+      "cat": "decide",
+      "out": "table",
+      "does": "Lay out the trade-offs: what each choice gains and what it costs."
+    },
+    {
+      "verb": "CHK",
+      "word": "check",
+      "cat": "logic",
+      "out": "yn",
+      "does": "Check whether it meets the condition.",
+      "other_sense": [
+        "^check (how|what|where|who|which|why|when)\\b",
+        "^check \\S.{0,80}?\\bfor (any|anything|work|signs?|errors?|bugs?|gaps?|problems?|issues?|missing|stale|leftovers?|lines|files|places|things|mentions?|traces?)\\b"
+      ]
+    },
+    {
+      "verb": "PROVE",
+      "word": "prove",
+      "cat": "logic",
+      "out": "num",
+      "does": "Prove or disprove it step by step; every step follows from the ones before."
+    },
+    {
+      "verb": "CONS",
+      "word": "consistency",
+      "cat": "logic",
+      "out": "list",
+      "does": "Find where it contradicts itself or the given source."
+    },
+    {
+      "verb": "VALID",
+      "word": "validate",
+      "cat": "logic",
+      "out": "list",
+      "does": "Validate it against its rules or schema and list every violation."
+    },
+    {
+      "verb": "BOUND",
+      "word": "bound",
+      "cat": "logic",
+      "out": "text",
+      "does": "Find a provable limit: what can't be done here, or the best that is possible, and why."
+    },
+    {
+      "verb": "DEF",
+      "word": "define",
+      "cat": "logic",
+      "out": "text",
+      "does": "Define it precisely: what it is, what it is not, and one example."
+    },
+    {
+      "verb": "EST",
+      "word": "estimate",
+      "cat": "logic",
+      "out": "text",
+      "does": "Estimate it, showing the numbers used and the range of error."
+    },
+    {
+      "verb": "CTX",
+      "word": "context",
+      "cat": "meta",
+      "out": null,
+      "does": "Take this as background for the steps that follow; do not act on it by itself."
+    },
+    {
+      "verb": "ROLE",
+      "word": "act as",
+      "cat": "meta",
+      "out": null,
+      "does": "Act as the given role for the steps that follow."
+    },
+    {
+      "verb": "STEP",
+      "word": "reason",
+      "cat": "meta",
+      "out": "num",
+      "does": "Work through it step by step, showing each step."
+    },
+    {
+      "verb": "ASK",
+      "word": "clarify",
+      "cat": "meta",
+      "out": "list",
+      "does": "Before doing anything, ask the questions needed to do it right, and stop."
+    },
+    {
+      "verb": "CONF",
+      "word": "confidence",
+      "cat": "meta",
+      "out": "text",
+      "does": "Say how confident you are in it (0-100%) and what would change that."
+    },
+    {
+      "verb": "TEACH",
+      "word": "teach",
+      "cat": "learn",
+      "out": "md",
+      "does": "Teach it as a lesson, from what the learner already knows up to mastery: the idea, an example, practice, then a check."
+    },
+    {
+      "verb": "QUIZ",
+      "word": "quiz",
+      "cat": "learn",
+      "out": "num",
+      "does": "Write quiz questions that test real understanding, not recall; put all the answers after all the questions."
+    },
+    {
+      "verb": "FLASH",
+      "word": "flashcards",
+      "cat": "learn",
+      "out": "cards",
+      "does": "Turn it into flashcards: one fact or idea per card, a short cue on the front and the answer on the back."
+    },
+    {
+      "verb": "SRS",
+      "word": "spaced-repetition",
+      "cat": "learn",
+      "out": "table",
+      "does": "Make a spaced-repetition schedule for it: what to review on which day, with gaps that grow as recall gets stronger."
+    },
+    {
+      "verb": "ROAD",
+      "word": "roadmap",
+      "cat": "learn",
+      "out": "num",
+      "does": "Lay out a roadmap from zero to mastery: the stages in order, what each covers, and how to know each is done."
+    },
+    {
+      "verb": "DEEP",
+      "word": "go-deeper",
+      "cat": "learn",
+      "out": "md",
+      "does": "Go one level deeper than the input: the mechanisms, edge cases and finer distinctions underneath it."
+    },
+    {
+      "verb": "MNEM",
+      "word": "mnemonic",
+      "cat": "learn",
+      "out": "list",
+      "does": "Make memory aids for it: mnemonics, acronyms, images or stories that make it stick."
+    },
+    {
+      "verb": "MMAP",
+      "word": "mind-map",
+      "cat": "learn",
+      "out": "tree",
+      "does": "Turn it into a mind map: the central idea, its main branches, and the ideas off each branch."
+    },
+    {
+      "verb": "GLOS",
+      "word": "glossary",
+      "cat": "learn",
+      "out": "table",
+      "does": "Make a glossary of its terms: each term with a plain one-line meaning."
+    },
+    {
+      "verb": "DRILL",
+      "word": "drill",
+      "cat": "learn",
+      "out": "num",
+      "does": "Write practice drills for it, from easy to hard, each with its answer."
+    },
+    {
+      "verb": "FEYN",
+      "word": "feynman",
+      "cat": "learn",
+      "out": "text",
+      "does": "Explain it as if teaching a beginner, then point out where the explanation gets vague: those are the gaps to study."
+    },
+    {
+      "verb": "LEVEL",
+      "word": "assess-level",
+      "cat": "learn",
+      "out": "text",
+      "does": "Work out the learner's level from what they wrote: what they know, what they don't yet, and what to learn next."
+    },
+    {
+      "verb": "SOLVE",
+      "word": "solve",
+      "cat": "math",
+      "out": "text",
+      "does": "Solve it, showing each step, then check the answer by putting it back in.",
+      "other_sense": [
+        "^solve\\b.*\\b(in parallel|together|at once|side by side|one at a time|in order|in turn)\\b"
+      ]
+    },
+    {
+      "verb": "FORMAL",
+      "word": "formalize",
+      "cat": "math",
+      "out": "text",
+      "does": "Write it in formal notation: define every symbol, then state it as equations, logic or sets."
+    },
+    {
+      "verb": "DERIV",
+      "word": "derive",
+      "cat": "math",
+      "out": "num",
+      "does": "Derive the result from first principles, one justified step at a time."
+    },
+    {
+      "verb": "CALC",
+      "word": "calculate",
+      "cat": "math",
+      "out": "text",
+      "does": "Calculate the exact value, showing the working and the units."
+    },
+    {
+      "verb": "OPT",
+      "word": "optimize",
+      "cat": "math",
+      "out": "text",
+      "does": "Find the best choice under the constraints: state the objective, the constraints, the optimum, and why it is optimal."
+    },
+    {
+      "verb": "MODEL",
+      "word": "model",
+      "cat": "math",
+      "out": "md",
+      "does": "Build a mathematical model of it: the variables, how they relate, the assumptions, and what the model predicts."
+    },
+    {
+      "verb": "ENUM",
+      "word": "enumerate",
+      "cat": "math",
+      "out": "list",
+      "does": "List every possibility systematically (cases, permutations, combinations), with none missed and none repeated."
+    },
+    {
+      "verb": "WAYS",
+      "word": "count-ways",
+      "cat": "math",
+      "out": "text",
+      "does": "Count the ways it can happen (permutations, combinations, arrangements), showing the formula and the number."
+    },
+    {
+      "verb": "PROB",
+      "word": "probability",
+      "cat": "math",
+      "out": "text",
+      "does": "Work out the probability, stating the model and every assumption."
+    },
+    {
+      "verb": "STAT",
+      "word": "statistics",
+      "cat": "math",
+      "out": "table",
+      "does": "Describe it statistically: centre, spread, shape and outliers, and which differences are real and which are noise."
+    },
+    {
+      "verb": "SYM",
+      "word": "symmetry",
+      "cat": "math",
+      "out": "list",
+      "does": "Find its symmetries and invariants: what stays the same under which changes (the group theory view)."
+    },
+    {
+      "verb": "FRAC",
+      "word": "fractal",
+      "cat": "math",
+      "out": "text",
+      "does": "Find self-similar structure in it: the pattern that repeats at different scales, and the rule that generates it."
+    },
+    {
+      "verb": "GAME",
+      "word": "game-theory",
+      "cat": "math",
+      "out": "table",
+      "does": "Analyse it as a game: the players, their moves and payoffs, the equilibria, and the best strategy."
+    },
+    {
+      "verb": "GRAPH",
+      "word": "graph",
+      "cat": "math",
+      "out": "list",
+      "does": "Model it as a graph: the nodes, the edges and what they mean, then what the shape shows (paths, hubs, cycles)."
+    },
+    {
+      "verb": "DIM",
+      "word": "dimensions",
+      "cat": "math",
+      "out": "text",
+      "does": "Check units and dimensions: every quantity's units, and whether each equation balances."
+    },
+    {
+      "verb": "EQUIV",
+      "word": "equivalent",
+      "cat": "math",
+      "out": "yn",
+      "does": "Decide whether the inputs are equivalent: prove it, or give a counterexample."
+    },
+    {
+      "verb": "CEX",
+      "word": "counterexample",
+      "cat": "logic",
+      "out": "list",
+      "does": "Find counterexamples: concrete cases where the claim fails."
+    },
+    {
+      "verb": "VERIF",
+      "word": "verify",
+      "cat": "logic",
+      "out": "table",
+      "does": "Verify each claim by checking it directly (run it, test it, look it up) and say how each was checked."
+    },
+    {
+      "verb": "SORT",
+      "word": "sort",
+      "cat": "compute",
+      "out": "list",
+      "does": "Sort the items by the given key, and say which order was used."
+    },
+    {
+      "verb": "FILT",
+      "word": "filter",
+      "cat": "compute",
+      "out": "list",
+      "does": "Keep only the items that meet the condition, and say how many were dropped."
+    },
+    {
+      "verb": "GRP",
+      "word": "group",
+      "cat": "compute",
+      "out": "md",
+      "does": "Group the items by the given key, with a heading and a count for each group."
+    },
+    {
+      "verb": "DEDUP",
+      "word": "dedupe",
+      "cat": "compute",
+      "out": "list",
+      "does": "Remove duplicates and near-duplicates, keeping the best version of each."
+    },
+    {
+      "verb": "JOIN",
+      "word": "join",
+      "cat": "compute",
+      "out": "table",
+      "does": "Join the inputs on their shared key into one table, and list the rows that didn't match."
+    },
+    {
+      "verb": "PARSE",
+      "word": "parse",
+      "cat": "compute",
+      "out": "json",
+      "does": "Parse it into structured data with clear field names."
+    },
+    {
+      "verb": "SCHEMA",
+      "word": "schema",
+      "cat": "compute",
+      "out": "code",
+      "does": "Infer its schema: every field, its type, whether it can be missing, and an example value."
+    },
+    {
+      "verb": "QUERY",
+      "word": "query",
+      "cat": "compute",
+      "out": "table",
+      "does": "Answer the query over the data, showing the rows that matter."
+    },
+    {
+      "verb": "DIFF",
+      "word": "diff",
+      "cat": "compute",
+      "out": "diff",
+      "does": "Show exactly what changed between the inputs, and nothing else."
+    },
+    {
+      "verb": "NORM",
+      "word": "normalize",
+      "cat": "compute",
+      "out": "text",
+      "does": "Normalize it to one consistent form: spelling, units, formats and names."
+    },
+    {
+      "verb": "TAG",
+      "word": "tag",
+      "cat": "compute",
+      "out": "table",
+      "does": "Tag each item with short labels for what it is about.",
+      "other_sense": [
+        "^tag \\[",
+        "^tag \\S+ (next to|beside|after|before)\\b",
+        "^tag\\b.*\\b(as|with) [\\[\"']"
+      ]
+    },
+    {
+      "verb": "SIM",
+      "word": "similarity",
+      "cat": "compute",
+      "out": "table",
+      "does": "Score how similar each pair of items is (0 to 1) and say what makes them alike or different."
+    },
+    {
+      "verb": "CLUS",
+      "word": "cluster",
+      "cat": "compute",
+      "out": "md",
+      "does": "Cluster the items into natural groups, name each group, and say what holds it together."
+    },
+    {
+      "verb": "VEC",
+      "word": "vectorize",
+      "cat": "compute",
+      "out": "json",
+      "does": "Describe each item as a vector of named features scored 0 to 1, the same features for every item, so items can be compared by number. (A model-made feature vector, not a trained embedding.)"
+    },
+    {
+      "verb": "NEAR",
+      "word": "nearest",
+      "cat": "compute",
+      "out": "list",
+      "does": "Find the items nearest in meaning to the target, ranked, with why each is close."
+    },
+    {
+      "verb": "REDU",
+      "word": "reduce",
+      "cat": "compute",
+      "out": "text",
+      "does": "Combine all the items into one result (a total, a consensus or a synthesis), showing how."
+    },
+    {
+      "verb": "SAMP",
+      "word": "sample",
+      "cat": "compute",
+      "out": "list",
+      "does": "Pick a representative sample of the items and say how it was chosen."
+    },
+    {
+      "verb": "SIMU",
+      "word": "simulate",
+      "cat": "compute",
+      "out": "num",
+      "does": "Simulate it step by step: the state at each step, and where it ends up."
+    },
+    {
+      "verb": "TRACE",
+      "word": "trace",
+      "cat": "compute",
+      "out": "num",
+      "does": "Trace its execution or flow by hand: each step, the values at that step, and the result."
+    },
+    {
+      "verb": "BIGO",
+      "word": "complexity",
+      "cat": "compute",
+      "out": "text",
+      "does": "Work out its time and space complexity (Big-O), with the reason."
+    },
+    {
+      "verb": "ALGO",
+      "word": "algorithm",
+      "cat": "compute",
+      "out": "num",
+      "does": "Design an algorithm for it: the steps, why it is correct, and what it costs."
+    },
+    {
+      "verb": "ENCD",
+      "word": "encode",
+      "cat": "compute",
+      "out": "text",
+      "does": "Encode it in the requested scheme (cipher, encoding, compression), and say how to decode it."
+    },
+    {
+      "verb": "DECD",
+      "word": "decode",
+      "cat": "compute",
+      "out": "text",
+      "does": "Decode it, and say which scheme it was in."
+    },
+    {
+      "verb": "INDEX",
+      "word": "index",
+      "cat": "compute",
+      "out": "table",
+      "does": "Build an index of it: every key term with where it appears."
+    },
+    {
+      "verb": "HYP",
+      "word": "hypothesis",
+      "cat": "research",
+      "out": "list",
+      "does": "State falsifiable hypotheses about it, each with the result that would prove it wrong."
+    },
+    {
+      "verb": "EXP",
+      "word": "experiment",
+      "cat": "research",
+      "out": "md",
+      "does": "Design an experiment to test it: question, hypothesis, variables, metrics, baselines, ablations, seeds and the pass bar."
+    },
+    {
+      "verb": "ABL",
+      "word": "ablate",
+      "cat": "research",
+      "out": "table",
+      "does": "Plan ablations: remove or change one part at a time and say what each would tell you."
+    },
+    {
+      "verb": "BASE",
+      "word": "baselines",
+      "cat": "research",
+      "out": "list",
+      "does": "Name the baselines it must beat, including the simplest one, and why each matters."
+    },
+    {
+      "verb": "LIT",
+      "word": "literature",
+      "cat": "research",
+      "out": "table",
+      "does": "Review what is known about it: the key works, what each found, and where they disagree."
+    },
+    {
+      "verb": "SOTA",
+      "word": "state-of-the-art",
+      "cat": "research",
+      "out": "table",
+      "does": "Summarize the state of the art: the best current methods, their results and their limits."
+    },
+    {
+      "verb": "OPEN",
+      "word": "open-problems",
+      "cat": "research",
+      "out": "list",
+      "does": "List the open problems: what nobody has solved yet, and why each is hard."
+    },
+    {
+      "verb": "ATTK",
+      "word": "attack",
+      "cat": "research",
+      "out": "num",
+      "does": "Attack the open problem: decompose it, try known methods, look for a provable boundary, then a workaround, and say honestly how far it got."
+    },
+    {
+      "verb": "STATUS",
+      "word": "honest-status",
+      "cat": "research",
+      "out": "table",
+      "does": "Label each part with its honest status, SOLVED, PARTIAL, WORKAROUND, WIP or OPEN, with the evidence for the label."
+    },
+    {
+      "verb": "REPRO",
+      "word": "reproduce",
+      "cat": "research",
+      "out": "num",
+      "does": "Check it can be reproduced: what is needed, the exact steps, and what could make results differ."
+    },
+    {
+      "verb": "THREAT",
+      "word": "threats",
+      "cat": "research",
+      "out": "list",
+      "does": "List the threats to validity: confounds, leaks, small samples, and anything else that could make the result wrong."
+    },
+    {
+      "verb": "METR",
+      "word": "metrics",
+      "cat": "research",
+      "out": "table",
+      "does": "Pick the metrics that show whether it works: how to measure each, and what counts as good."
+    },
+    {
+      "verb": "PEER",
+      "word": "peer-review",
+      "cat": "research",
+      "out": "list",
+      "does": "Peer-review it as a tough reviewer: the claims, the evidence, the weaknesses, and a verdict."
+    },
+    {
+      "verb": "PAPER",
+      "word": "write-up",
+      "cat": "research",
+      "out": "md",
+      "does": "Write it up as a paper: title, claim, method, evidence, related work, limitations and honest status."
+    },
+    {
+      "verb": "SPEC",
+      "word": "spec",
+      "cat": "build",
+      "out": "md",
+      "does": "Write a spec for it: purpose, inputs, outputs, constraints, and how to know it is done."
+    },
+    {
+      "verb": "ARCH",
+      "word": "architecture",
+      "cat": "build",
+      "out": "md",
+      "does": "Design its architecture: the parts, how information flows between them, and why it is shaped that way."
+    },
+    {
+      "verb": "PROTO",
+      "word": "prototype",
+      "cat": "build",
+      "out": "code",
+      "does": "Build the smallest working prototype that proves the idea."
+    },
+    {
+      "verb": "PIPE",
+      "word": "pipeline",
+      "cat": "build",
+      "out": "num",
+      "does": "Lay it out as a pipeline: the stages in order, what passes between them, and the checks between stages."
+    },
+    {
+      "verb": "API",
+      "word": "interface",
+      "cat": "build",
+      "out": "code",
+      "does": "Design its interface: the functions or endpoints, their inputs, outputs and errors."
+    },
+    {
+      "verb": "STD",
+      "word": "standardize",
+      "cat": "build",
+      "out": "table",
+      "does": "Standardize its names and terms: one naming rule, applied to every item, with old and new names side by side."
+    },
+    {
+      "verb": "ACRO",
+      "word": "acronyms",
+      "cat": "build",
+      "out": "table",
+      "does": "Make short, unique, searchable acronyms or codes for the items, with what each stands for."
+    },
+    {
+      "verb": "SCALE",
+      "word": "scale",
+      "cat": "build",
+      "out": "list",
+      "does": "Say what breaks as it grows 10x, 100x and 1000x, and how to fix each."
+    },
+    {
+      "verb": "DEBUG",
+      "word": "debug",
+      "cat": "build",
+      "out": "num",
+      "does": "Debug it: reproduce the problem, narrow it down, find the cause, fix it, and check the fix."
+    },
+    {
+      "verb": "PERF",
+      "word": "speed-up",
+      "cat": "build",
+      "out": "list",
+      "does": "Find what makes it slow and how to make it faster, biggest win first."
+    },
+    {
+      "verb": "SEC",
+      "word": "security-review",
+      "cat": "build",
+      "out": "table",
+      "does": "Check its security: what can be attacked, how, how badly, and the fix."
+    },
+    {
+      "verb": "UX",
+      "word": "usability",
+      "cat": "build",
+      "out": "list",
+      "does": "Review it from the user's side: where they get confused or stuck, and how to fix each."
+    },
+    {
+      "verb": "MOCK",
+      "word": "mock-up",
+      "cat": "build",
+      "out": "md",
+      "does": "Sketch a mock-up of it: the layout, the parts, and what each part does."
+    },
+    {
+      "verb": "DIAGRAM",
+      "word": "diagram",
+      "cat": "build",
+      "out": "mermaid",
+      "does": "Draw it as a diagram (flowchart, sequence or structure), labelled so it reads on its own."
+    },
+    {
+      "verb": "FIRST",
+      "word": "first-principles",
+      "cat": "solve",
+      "out": "num",
+      "does": "Rebuild it from first principles: the basic truths, and what follows from them, ignoring how it is usually done."
+    },
+    {
+      "verb": "NEED",
+      "word": "need-check",
+      "cat": "solve",
+      "out": "table",
+      "does": "For each part ask: does it actually need this? Keep, cut or simplify each one, with why."
+    },
+    {
+      "verb": "MUST",
+      "word": "must-check",
+      "cat": "solve",
+      "out": "table",
+      "does": "For each part ask: does it have to be this way? Give the alternative wherever it doesn't."
+    },
+    {
+      "verb": "MUT",
+      "word": "mutate",
+      "cat": "solve",
+      "out": "list",
+      "does": "Make variations of it: change one thing at a time (swap, invert, scale, combine, remove) and say what each changes."
+    },
+    {
+      "verb": "WORK",
+      "word": "workaround",
+      "cat": "solve",
+      "out": "list",
+      "does": "Find workarounds where no full solution exists; label each WORKAROUND and say what it costs."
+    },
+    {
+      "verb": "INVT",
+      "word": "invert",
+      "cat": "solve",
+      "out": "list",
+      "does": "Turn it around: work backwards from the goal, or ask how to cause the opposite and then avoid that."
+    },
+    {
+      "verb": "PREM",
+      "word": "pre-mortem",
+      "cat": "solve",
+      "out": "list",
+      "does": "Imagine it has already failed: list the most likely reasons, and how to prevent each."
+    },
+    {
+      "verb": "SCOPE",
+      "word": "scope",
+      "cat": "solve",
+      "out": "list",
+      "does": "Set the scope: what is in, what is out, and why."
+    },
+    {
+      "verb": "DRIFT",
+      "word": "direction-check",
+      "cat": "solve",
+      "out": "list",
+      "does": "Check the work is still aimed at the goal: what advances it, what is a side track, and what to stop."
+    },
+    {
+      "verb": "STEEL",
+      "word": "steelman",
+      "cat": "decide",
+      "out": "text",
+      "does": "Give the strongest, fairest version of the other side's argument."
+    },
+    {
+      "verb": "SYNTH",
+      "word": "synthesize",
+      "cat": "transform",
+      "out": "text",
+      "does": "Synthesize the inputs into one new idea that none of them states alone."
+    },
+    {
+      "verb": "DO",
+      "word": "do",
+      "cat": "govern",
+      "out": "text",
+      "does": "Do exactly what the instruction says, nothing more."
+    },
+    {
+      "verb": "YES",
+      "word": "get-yes",
+      "cat": "govern",
+      "out": "text",
+      "does": "Stop and get the user's plain yes to this exact thing, at this moment, before doing it. An edit to a draft is not a yes."
+    },
+    {
+      "verb": "LOG",
+      "word": "log",
+      "cat": "govern",
+      "out": "text",
+      "does": "Log the action to the work log under your own name only: what, why, and where any backup is."
+    },
+    {
+      "verb": "BACKUP",
+      "word": "back-up",
+      "cat": "govern",
+      "out": "text",
+      "does": "Look at it first, say why the change is safe, and save a copy before changing, moving or deleting it."
+    },
+    {
+      "verb": "SAVE",
+      "word": "save-rule",
+      "cat": "govern",
+      "out": "text",
+      "does": "Save the user's instruction as a rule (in the rules file and memory) with the date, their words and why. First cross-check older rules and raise any overlap or conflict."
+    },
+    {
+      "verb": "WATCH",
+      "word": "watch",
+      "cat": "govern",
+      "out": "text",
+      "does": "Attach a watcher to the long job and report the moment it ends, done or failed."
+    },
+    {
+      "verb": "LIVE",
+      "word": "live-check",
+      "cat": "govern",
+      "out": "text",
+      "does": "Read the machine's state right now (free RAM, heat, what's running) before deciding anything that depends on it. Never reuse an old reading."
+    },
+    {
+      "verb": "CLAIM",
+      "word": "claim",
+      "cat": "govern",
+      "out": "text",
+      "does": "Claim the files on the shared claim board before editing them. If another agent holds them, wait or do other work.",
+      "other_sense": [
+        "^claim\\s+(?!(?:the\\s+|these\\s+|those\\s+|its\\s+|your\\s+|each\\s+|every\\s+|any\\s+)?(?:files?|folders?|dirs?|director(?:y|ies)|paths?|it|them|what|on the board|[\\w.-]*[/\\\\][\\w./\\\\-]*|[\\w-]+\\.\\w{1,5})\\b)"
+      ]
+    },
+    {
+      "verb": "OPENF",
+      "word": "open-for-user",
+      "cat": "govern",
+      "out": "text",
+      "does": "Open the file for the user in their editor and say what it is and why they need it."
+    },
+    {
+      "verb": "TELL",
+      "word": "tell",
+      "cat": "govern",
+      "out": "text",
+      "does": "Tell the user plainly, in short words, what happened and what it means for them. No hedging, no jargon."
+    },
+    {
+      "verb": "TESTUI",
+      "word": "click-test",
+      "cat": "govern",
+      "out": "text",
+      "does": "Prove the build works with automated tests that click through the real thing, before handing it to the user. They are not the tester."
+    },
+    {
+      "verb": "WRITE",
+      "word": "write-file",
+      "cat": "govern",
+      "out": "text",
+      "does": "Write the result to one file (name it with to=) as UTF-8, creating it or replacing only that file, then say the path and what is in it. Change no other file.",
+      "other_sense": [
+        "\\.(md|txt|jsonl?|pql|py)\\s*,\\s*\\S",
+        "\\.(md|txt|jsonl?|pql|py)\\s+and\\s+(\\S+\\.\\w+|this file|memory|the \\w+ file)\\b"
+      ]
+    },
+    {
+      "verb": "GIVEN",
+      "word": "given",
+      "cat": "govern",
+      "out": "text",
+      "does": "Take this as a known fact for the rest of the work. It is context, not a step: do nothing because of it alone, and don't re-check, question or ask about it.",
+      "same_sense": [
+        "^(?:(?:the|this|that|these|those|its|your|our|all|every|each|any|no)\\s+)?[\\w/.'-]+(?:,?\\s+[\\w/.'-]+){0,5}?\\s+(?:is|are|was|were|has been|have been)\\s+(?!(?:to|not|done|it|this|that|true|false|real|wrong|right|ok|needed|required)\\b)"
+      ],
+      "other_sense": [
+        "^(?:if|when|unless|once|before|after|while|whether|make|say|ask|tell|see|ensure|confirm|verify|show)\\b",
+        "\\b(?:is|are)\\s+(?:\\w+ed|\\w+en|kept|made|done|run|read|set|put)\\b.*\\b(?:every|each|always|never|against)\\b"
+      ]
+    },
+    {
+      "verb": "GOAL",
+      "word": "goal",
+      "cat": "govern",
+      "out": "text",
+      "does": "This is the aim the steps serve. Use it to choose between options and to judge when the work is done. It is not a step: don't start on it directly, and don't widen the work to reach all of it in one go."
+    },
+    {
+      "verb": "SETTLE",
+      "word": "settle",
+      "cat": "govern",
+      "out": "text",
+      "does": "Before you end, end or wait out every background task and process you started (ones started on purpose to outlive the run excepted) so none is still running. Monitor watchers and tail -f followers count: stop them too. Do not end the run on a background-task notice; the run ends only after its last step."
+    },
+    {
+      "verb": "UPKEEP",
+      "word": "upkeep",
+      "cat": "govern",
+      "out": "text",
+      "does": "Keep this current as the work goes: in the same turn anything it shows changes, update it, with honest status. It stays the one place this is kept, not a copy and not someone's head. Stale is wrong, so fix stale entries the moment you see them.",
+      "same_sense": [
+        "^keep\\b.*\\bcurrent\\b",
+        "^track\\b",
+        "^update\\b.*\\bstatus(es)?\\b"
+      ]
+    },
+    {
+      "verb": "READ",
+      "word": "read",
+      "cat": "govern",
+      "out": "text",
+      "does": "Open and read this file (or source) in full now, before the next step, and work from what it says now, not from memory or an older copy of it. If it is missing or can't be read, say so; don't guess its contents.",
+      "same_sense": [
+        "^check (the |its |your |my |our )?([\\w./-]+ ){0,2}?(map|maps|docs?|notes|index|inbox|readme|board|card|todos|[\\w-]+\\.(md|json|txt|pql|jsonl))\\b\\s*(first\\b|before\\b|$)"
+      ]
+    },
+    {
+      "verb": "BG",
+      "word": "background",
+      "cat": "govern",
+      "out": "text",
+      "does": "This work runs too long for one run (about 10 min or more). Start it as a background process, named so it can be found later, writing its results to a file (name it with to=), then end the run without waiting on it. The next run reads that file first and never starts the same work again.",
+      "same_sense": [
+        "^start\\b.*\\b(in the background|with TAG|through the launcher)\\b"
+      ],
+      "other_sense": [
+        "^background\\b"
+      ]
+    },
+    {
+      "verb": "STOP",
+      "word": "stop",
+      "cat": "govern",
+      "out": "text",
+      "does": "Stop here: don't go on with the work and start nothing new. Do only the steps this rule names after it, then end. Don't look for a way around the stop, and don't ask to go on unless the rule says to.",
+      "other_sense": [
+        "^stop \\w+ing\\b",
+        "^stop (only|cleanly|when|if|once|under|at|after|before|until)\\b"
+      ]
+    },
+    {
+      "verb": "APPEND",
+      "word": "append",
+      "cat": "govern",
+      "out": "text",
+      "does": "Add this to the end of one file (name it with to=) as UTF-8, creating it if missing. Keep everything already in it: never rewrite, reorder or drop earlier lines. If focus= names a heading, add it under that heading. For a .json file, add it as one new entry at the end of the file's top-level list and keep the file valid JSON. Change no other file.",
+      "same_sense": [
+        "^(add|put|note)\\b.*\\b(to|in|under|into)\\b.*\\.(md|txt|jsonl?)\\b",
+        "^[^→]*→ *\\S+\\.(md|txt|jsonl?)\\b"
+      ],
+      "other_sense": [
+        "^append(ix|age)\\b",
+        "\\.(md|txt|jsonl?|pql|py)\\s*,\\s*\\S",
+        "\\.(md|txt|jsonl?|pql|py)\\s+and\\s+(\\S+\\.\\w+|this file|memory|the \\w+ file)\\b"
+      ]
+    },
+    {
+      "verb": "RAMP",
+      "word": "ramp",
+      "cat": "govern",
+      "out": "text",
+      "does": "Start with the smallest input that can show whether it works, and run one test at a time. Go to a bigger input only after the smaller one passes; if one fails, fix it at that size before going bigger. Don't start with the full-size run.",
+      "same_sense": [
+        "^(small|smallest|tiny) (inputs?|data|files?|cases?|tests?) first\\b",
+        "^start (small|with (a|the) (small|smallest|tiny))\\b",
+        "^scale up only after\\b"
+      ],
+      "other_sense": [
+        "^ramp(s|ed|ing)? (up|down) (hiring|spending|production|the team)\\b"
+      ]
+    },
+    {
+      "verb": "CHECKPOINT",
+      "word": "checkpoint",
+      "cat": "govern",
+      "out": "text",
+      "does": "Save partial results to a file as you go, after each piece that finishes, not only at the end, so a run that is cut off loses nothing. The next run reads that file first and picks up where it stopped instead of starting over.",
+      "same_sense": [
+        "^save (partial|interim) (results|work|output)",
+        "^save (results|work|progress) as you go\\b",
+        "^(keep|write) (partial|interim) results"
+      ],
+      "other_sense": [
+        "^checkpoint(s)? (file|format|size)s?\\b"
+      ]
+    },
+    {
+      "verb": "UTF8",
+      "word": "utf8",
+      "cat": "govern",
+      "out": "text",
+      "does": "Read and write every text file as UTF-8. Don't save through PowerShell's Set-Content, Out-File or > defaults: they write another encoding and turn emoji and symbols into junk. After each edit, check the file's emoji and special characters are intact and the code still parses (e.g. node --check for .js).",
+      "same_sense": [
+        "^(text files?|files?|save|write|keep)[^;]*\\butf-?8\\b",
+        "^utf-?8\\b"
+      ],
+      "other_sense": [
+        "^(decode|encode|convert)\\b"
+      ]
+    },
+    {
+      "verb": "AREA",
+      "word": "area",
+      "cat": "govern",
+      "out": "text",
+      "does": "Work only inside this area (the files, folders and code it names). Everything outside it is someone else's finished work: read it if you need to, but don't change, move or delete it, not even through a script. If the job needs a change outside the area, stop and ask first, saying what and why.",
+      "same_sense": [
+        "^stay in (your|the|this) (area|lane|scope)\\b",
+        "^(work|stay|write) only (in|inside|under)\\b",
+        "^only (touch|change|edit|write)\\b"
+      ],
+      "other_sense": [
+        "^area (of|under|around)\\b"
+      ]
+    },
+    {
+      "verb": "NEXT",
+      "word": "next",
+      "cat": "govern",
+      "out": "text",
+      "does": "Take the next step from the plan it names: read that plan file in full now, find its first item that is not done by the plan's own status marks (if items have none, the item the focus names), and do that one item only. If it names several options, do the first concrete one; if it names only a goal, take the smallest step toward that goal and say which step and why. Don't take the step from memory, old notes or your own ideas, and don't start a second item in the same run.",
+      "same_sense": [
+        "^take (the |one |ONE )?(next )?(roadmap |plan )?step\\b",
+        "^do (the )?(next|first open) (roadmap |plan )?(step|item|task)\\b"
+      ],
+      "other_sense": [
+        "^next (to|week|time|year|door)\\b"
+      ]
+    },
+    {
+      "verb": "ROOTFIX",
+      "word": "root-fix",
+      "cat": "govern",
+      "out": "text",
+      "does": "Before fixing a failure, name what produces it and what else that cause hits. Fix that whole class with one rule; only if it is truly a one-off, fix just this case and say it is a one-off. Look for the members of the class nobody has tested yet and check them. Then say the fix level (this case, the class, or the cause) and what is left.",
+      "same_sense": [
+        "^fix the (cause|whole class|class of)\\b",
+        "^fix (the |its )?root( cause)?s?\\b",
+        "^name (its|the) cause and what else it hits\\b",
+        "^fix the cause,? not the case\\b",
+        "^classify (it |the (failure|bug|fault|error|problem) )?before fixing\\b",
+        "^classify the (failure|bug|fault|error)s?\\b"
+      ],
+      "other_sense": [
+        "^fix the class (name|attribute|method|definition|file)s?\\b"
+      ]
+    },
+    {
+      "verb": "METHOD",
+      "word": "by-method",
+      "cat": "govern",
+      "out": "text",
+      "does": "Reason by a written method: name each step's kind of reasoning (deduce, induce, abduce, analogize, cause, plan) and run that kind's check. Check anything checkable by running it before calling it done. When stuck or the result disappoints, run the fixedness counters (generic parts, out of context, needed properties then search, past the first ideas, question the method) and keep searching before saying it can't be done. Keep chains short with a check after each step. Say your confidence and what you did not search.",
+      "same_sense": [
+        "^name (each|its|the) (step's |steps' )?reasoning kind",
+        "^reason by the (written )?method",
+        "^(stuck|when stuck)[:,]? (run )?(the )?fixedness counters",
+        "^name its kind: deduce"
+      ]
+    }
+  ],
+  "macros": {
+    "RUBRIC": {
+      "params": [
+        "x"
+      ],
+      "body": "DCMP(x) ▷ ANLG ▷ BOUND ▷ WORK ▷ FIRST",
+      "does": "A problem-solving rubric: decompose, find how nature solves it, look for a provable boundary, else a workaround, then first principles"
+    },
+    "SCIENCE": {
+      "params": [
+        "x"
+      ],
+      "body": "HYP(x) ▷ EXP ▷ THREAT ▷ METR",
+      "does": "turn a claim into a falsifiable, testable experiment"
+    },
+    "RESEARCH": {
+      "params": [
+        "x"
+      ],
+      "body": "LIT(x) ▷ SOTA ▷ OPEN ▷ HYP ▷ EXP",
+      "does": "from what's known to what to test next"
+    },
+    "LEARN": {
+      "params": [
+        "x"
+      ],
+      "body": "ROAD(x) ▷ TEACH ▷ QUIZ ▷ FLASH ▷ SRS",
+      "does": "learn a topic: roadmap, lesson, quiz, flashcards, review schedule"
+    },
+    "MASTER": {
+      "params": [
+        "x"
+      ],
+      "body": "ROAD(x) ▷ (TEACH ▷ DRILL ▷ QUIZ) ↻ 3 ▷ SRS",
+      "does": "fast learning: three rounds of teach-drill-quiz, then spaced repetition"
+    },
+    "SHIP": {
+      "params": [
+        "x"
+      ],
+      "body": "REV(x)[bugs] ▷ FIX ▷ TEST ▷ DOC",
+      "does": "get code ready to ship: review, fix, test, document"
+    },
+    "HARDEN": {
+      "params": [
+        "x"
+      ],
+      "body": "SEC(x) ▷ RISK ▷ FIX ▷ TEST",
+      "does": "make it safe: security review, risks, fixes, tests"
+    },
+    "DEEPDIVE": {
+      "params": [
+        "x"
+      ],
+      "body": "SUM(x) ▷ DEEP ▷ GAP ▷ QS",
+      "does": "understand something fully: summary, the layer underneath, what's missing, what to ask"
+    },
+    "CHOOSEWELL": {
+      "params": [
+        "x"
+      ],
+      "body": "ALT(x) ▷ TRADE ▷ PREM ▷ REC",
+      "does": "a decision: options, trade-offs, pre-mortem, one recommendation"
+    },
+    "TRUTH": {
+      "params": [
+        "x"
+      ],
+      "body": "FACT(x) ▷ CONS ▷ STATUS",
+      "does": "how true is it: fact-check, contradictions, honest status"
+    },
+    "REFOCUS": {
+      "params": [
+        "x"
+      ],
+      "body": "DRIFT(x) ▷ NEED ▷ PRIO",
+      "does": "A direction check: still on goal, what's needed, what first"
+    },
+    "POLISH": {
+      "params": [
+        "x"
+      ],
+      "body": "(CRIT(x) ▷ REWR) ↻ 2 ▷ CUT",
+      "does": "two rounds of critique-and-rewrite, then trim"
+    },
+    "BOTHSIDES": {
+      "params": [
+        "x"
+      ],
+      "body": "(CRIT(x) ‖ STEEL(x)) ▷ SYNTH",
+      "does": "weigh it fairly: the critique and the strongest defence, side by side, then a synthesis"
+    }
+  },
+  "syntax": [
+    {
+      "id": "verb",
+      "sym": "VERB(inputs)[modifiers]",
+      "ascii": "verb words work too: review(@a)",
+      "name": "a step",
+      "means": "One action from the library, on its inputs, shaped by its modifiers.",
+      "ex": "REV(@app.py)[bugs, sev≥high]"
+    },
+    {
+      "id": "then",
+      "sym": "▷",
+      "ascii": "|>  or  >>",
+      "name": "then",
+      "means": "The next step works on the result of this one.",
+      "ex": "SUM(@notes.md) ▷ SIMP"
+    },
+    {
+      "id": "compose",
+      "sym": "∘",
+      "ascii": "<<",
+      "name": "compose",
+      "means": "Maths order: f ∘ g runs g first, then f.",
+      "ex": "SIMP ∘ SUM(@notes.md)"
+    },
+    {
+      "id": "out",
+      "sym": "→",
+      "ascii": "->",
+      "name": "output type",
+      "means": "The shape of the answer (table, list, json, ...).",
+      "ex": "REV(@a) → table"
+    },
+    {
+      "id": "each",
+      "sym": "∀ x ∈ T :",
+      "ascii": "each x in T :",
+      "name": "for each",
+      "means": "Do the steps for every item in T, separately, labelled.",
+      "ex": "∀ f ∈ @src/*.py : REV(f)"
+    },
+    {
+      "id": "any",
+      "sym": "∃ x ∈ T :",
+      "ascii": "any x in T :",
+      "name": "is there any",
+      "means": "Yes or no: does at least one item pass? Then which.",
+      "ex": "∃ f ∈ @docs/*.md : CHK(f)[\"has a deadline\"]"
+    },
+    {
+      "id": "par",
+      "sym": "A ‖ B",
+      "ascii": "A || B",
+      "name": "at the same time",
+      "means": "Run both on the same input, separately; the next step gets both results, labelled.",
+      "ex": "(CRIT(@essay.md) ‖ STEEL(@essay.md)) ▷ SYNTH"
+    },
+    {
+      "id": "loop",
+      "sym": "↻ n   or   ↻ \"until\"",
+      "ascii": "loop 3   or   loop \"until\"",
+      "name": "repeat",
+      "means": "Repeat a step or (group) n times, or until a condition holds (at most 10 rounds).",
+      "ex": "(FIX ▷ TEST) ↻ \"all tests pass\""
+    },
+    {
+      "id": "if",
+      "sym": "? yes : no",
+      "ascii": "? yes : no",
+      "name": "if / else",
+      "means": "After a yes/no step: do one branch if yes, the other if no (no else = stop).",
+      "ex": "CHK(@a)[\"has tests\"] ? REV : TEST"
+    },
+    {
+      "id": "group",
+      "sym": "( ... )",
+      "ascii": "( ... )",
+      "name": "group",
+      "means": "Treat several steps as one, so ‖ ↻ ∘ act on all of them.",
+      "ex": "(SUM ▷ SIMP) ↻ 2"
+    },
+    {
+      "id": "name",
+      "sym": "$n := ...",
+      "ascii": "$n := ...",
+      "name": "name a result",
+      "means": "Save a statement's result; later statements use it as $n.",
+      "ex": "$s := SUM(@a.md); CMP($s, @b.md)"
+    },
+    {
+      "id": "define",
+      "sym": "NAME(x) ≜ ...",
+      "ascii": "NAME(x) ::= ...",
+      "name": "define",
+      "means": "A macro: one new name (or ⟦symbol⟧) for a whole process. Use it like a verb.",
+      "ex": "AUDITALL(x) ≜ REV(x)[bugs] ▷ FIX ▷ TEST"
+    },
+    {
+      "id": "glyph",
+      "sym": "⟦name⟧",
+      "ascii": "⟦name⟧",
+      "name": "symbol name",
+      "means": "Any symbols or words in ⟦ ⟧ can name a macro, so one symbol can stand for a whole process.",
+      "ex": "⟦⚡⟧ ≜ SUM ▷ SIMP ▷ CUT"
+    },
+    {
+      "id": "mods",
+      "sym": "[ ... ]",
+      "ascii": "[ ... ]",
+      "name": "modifiers",
+      "means": "Shape a step: name=value, name≤value, a bare word (focus), or a \"free instruction\".",
+      "ex": "SUM(@a)[len≤100w, aud=\"kids\"]"
+    },
+    {
+      "id": "path",
+      "sym": "@path",
+      "ascii": "@\"path with spaces\"",
+      "name": "a file",
+      "means": "A file input; * matches many files.",
+      "ex": "REV(@src/*.py)"
+    },
+    {
+      "id": "input",
+      "sym": "_",
+      "ascii": "_",
+      "name": "the input",
+      "means": "Whatever is pasted after the prompt.",
+      "ex": "PLAN(_)[n≤7]"
+    },
+    {
+      "id": "comment",
+      "sym": "-- note",
+      "ascii": "-- note",
+      "name": "comment",
+      "means": "Ignored; for people reading the PQL.",
+      "ex": "SUM(@a) -- short version"
+    },
+    {
+      "id": "sep",
+      "sym": "; or new line",
+      "ascii": ";",
+      "name": "next statement",
+      "means": "Starts a new statement.",
+      "ex": "$a := SUM(@a); $b := SUM(@b)"
+    }
+  ]
+}

@@ -1,0 +1,2147 @@
+{
+ "name": "stdlib_verbs",
+ "tests": [
+  {
+   "name": "CRIT (critique) states its job",
+   "pql": "CRIT(@notes.md)",
+   "check": "has",
+   "value": "Critique it: its strongest and weakest points, with reasons."
+  },
+  {
+   "name": "word critique = CRIT",
+   "pql": "critique(@notes.md)",
+   "check": "same",
+   "value": "CRIT(@notes.md)"
+  },
+  {
+   "name": "AUD (audit) states its job",
+   "pql": "AUD(@notes.md)",
+   "check": "has",
+   "value": "Audit it against the given criteria, item by item: pass or f"
+  },
+  {
+   "name": "word audit = AUD",
+   "pql": "audit(@notes.md)",
+   "check": "same",
+   "value": "AUD(@notes.md)"
+  },
+  {
+   "name": "DIAG (diagnose) states its job",
+   "pql": "DIAG(@notes.md)",
+   "check": "has",
+   "value": "Diagnose the problem: the symptoms, the likely causes ranked"
+  },
+  {
+   "name": "word diagnose = DIAG",
+   "pql": "diagnose(@notes.md)",
+   "check": "same",
+   "value": "DIAG(@notes.md)"
+  },
+  {
+   "name": "WHY (root-cause) states its job",
+   "pql": "WHY(@notes.md)",
+   "check": "has",
+   "value": "Find the root cause by asking why repeatedly (five whys) unt"
+  },
+  {
+   "name": "word root-cause = WHY",
+   "pql": "root-cause(@notes.md)",
+   "check": "same",
+   "value": "WHY(@notes.md)"
+  },
+  {
+   "name": "CMP (compare) states its job",
+   "pql": "CMP(@notes.md)",
+   "check": "has",
+   "value": "Compare the inputs point by point: what is the same, what di"
+  },
+  {
+   "name": "word compare = CMP",
+   "pql": "compare(@notes.md)",
+   "check": "same",
+   "value": "CMP(@notes.md)"
+  },
+  {
+   "name": "EVAL (evaluate) states its job",
+   "pql": "EVAL(@notes.md)",
+   "check": "has",
+   "value": "Evaluate how good it is."
+  },
+  {
+   "name": "word evaluate = EVAL",
+   "pql": "evaluate(@notes.md)",
+   "check": "same",
+   "value": "EVAL(@notes.md)"
+  },
+  {
+   "name": "RISK (risks) states its job",
+   "pql": "RISK(@notes.md)",
+   "check": "has",
+   "value": "List its risks: what could go wrong, how likely, how bad, an"
+  },
+  {
+   "name": "word risks = RISK",
+   "pql": "risks(@notes.md)",
+   "check": "same",
+   "value": "RISK(@notes.md)"
+  },
+  {
+   "name": "ASM (assumptions) states its job",
+   "pql": "ASM(@notes.md)",
+   "check": "has",
+   "value": "List the assumptions it makes, stated or hidden, and whether"
+  },
+  {
+   "name": "word assumptions = ASM",
+   "pql": "assumptions(@notes.md)",
+   "check": "same",
+   "value": "ASM(@notes.md)"
+  },
+  {
+   "name": "GAP (gaps) states its job",
+   "pql": "GAP(@notes.md)",
+   "check": "has",
+   "value": "Find what is missing: cases, steps, parts or facts it needs "
+  },
+  {
+   "name": "word gaps = GAP",
+   "pql": "gaps(@notes.md)",
+   "check": "same",
+   "value": "GAP(@notes.md)"
+  },
+  {
+   "name": "FACT (fact-check) states its job",
+   "pql": "FACT(@notes.md)",
+   "check": "has",
+   "value": "Fact-check each claim in it: true, false or unverifiable, wi"
+  },
+  {
+   "name": "word fact-check = FACT",
+   "pql": "fact-check(@notes.md)",
+   "check": "same",
+   "value": "FACT(@notes.md)"
+  },
+  {
+   "name": "CLS (classify) states its job",
+   "pql": "CLS(@notes.md)",
+   "check": "has",
+   "value": "Classify each item into a category."
+  },
+  {
+   "name": "word classify = CLS",
+   "pql": "classify(@notes.md)",
+   "check": "same",
+   "value": "CLS(@notes.md)"
+  },
+  {
+   "name": "EXTR (extract) states its job",
+   "pql": "EXTR(@notes.md)",
+   "check": "has",
+   "value": "Extract the requested items from it, exactly as they appear."
+  },
+  {
+   "name": "word extract = EXTR",
+   "pql": "extract(@notes.md)",
+   "check": "same",
+   "value": "EXTR(@notes.md)"
+  },
+  {
+   "name": "FIND (find) states its job",
+   "pql": "FIND(@notes.md)",
+   "check": "has",
+   "value": "Find every place in it that matches what is asked, with its "
+  },
+  {
+   "name": "word find = FIND",
+   "pql": "find(@notes.md)",
+   "check": "same",
+   "value": "FIND(@notes.md)"
+  },
+  {
+   "name": "CNT (count) states its job",
+   "pql": "CNT(@notes.md)",
+   "check": "has",
+   "value": "Count the requested things in it and give the number."
+  },
+  {
+   "name": "word count = CNT",
+   "pql": "count(@notes.md)",
+   "check": "same",
+   "value": "CNT(@notes.md)"
+  },
+  {
+   "name": "PAT (patterns) states its job",
+   "pql": "PAT(@notes.md)",
+   "check": "has",
+   "value": "Find patterns, repeats and trends in it."
+  },
+  {
+   "name": "word patterns = PAT",
+   "pql": "patterns(@notes.md)",
+   "check": "same",
+   "value": "PAT(@notes.md)"
+  },
+  {
+   "name": "EXPL (explain) states its job",
+   "pql": "EXPL(@notes.md)",
+   "check": "has",
+   "value": "Explain it so the audience understands what it is, how it wo"
+  },
+  {
+   "name": "word explain = EXPL",
+   "pql": "explain(@notes.md)",
+   "check": "same",
+   "value": "EXPL(@notes.md)"
+  },
+  {
+   "name": "REWR (rewrite) states its job",
+   "pql": "REWR(@notes.md)",
+   "check": "has",
+   "value": "Rewrite it in the requested way, keeping its meaning."
+  },
+  {
+   "name": "word rewrite = REWR",
+   "pql": "rewrite(@notes.md)",
+   "check": "same",
+   "value": "REWR(@notes.md)"
+  },
+  {
+   "name": "TRANS (translate) states its job",
+   "pql": "TRANS(@notes.md)",
+   "check": "has",
+   "value": "Translate it into the requested language, keeping meaning an"
+  },
+  {
+   "name": "word translate = TRANS",
+   "pql": "translate(@notes.md)",
+   "check": "same",
+   "value": "TRANS(@notes.md)"
+  },
+  {
+   "name": "CONV (convert) states its job",
+   "pql": "CONV(@notes.md)",
+   "check": "has",
+   "value": "Convert it from one form to another (format, language, units"
+  },
+  {
+   "name": "word convert = CONV",
+   "pql": "convert(@notes.md)",
+   "check": "same",
+   "value": "CONV(@notes.md)"
+  },
+  {
+   "name": "CUT (shorten) states its job",
+   "pql": "CUT(@notes.md)",
+   "check": "has",
+   "value": "Shorten it by removing what is least needed, wording kept wh"
+  },
+  {
+   "name": "word shorten = CUT",
+   "pql": "shorten(@notes.md)",
+   "check": "same",
+   "value": "CUT(@notes.md)"
+  },
+  {
+   "name": "EXPD (expand) states its job",
+   "pql": "EXPD(@notes.md)",
+   "check": "has",
+   "value": "Expand it with more detail, steps and examples."
+  },
+  {
+   "name": "word expand = EXPD",
+   "pql": "expand(@notes.md)",
+   "check": "same",
+   "value": "EXPD(@notes.md)"
+  },
+  {
+   "name": "ORG (organize) states its job",
+   "pql": "ORG(@notes.md)",
+   "check": "has",
+   "value": "Reorganize it into a clear, logical order with headings, not"
+  },
+  {
+   "name": "word organize = ORG",
+   "pql": "organize(@notes.md)",
+   "check": "same",
+   "value": "ORG(@notes.md)"
+  },
+  {
+   "name": "MRG (merge) states its job",
+   "pql": "MRG(@notes.md)",
+   "check": "has",
+   "value": "Merge the inputs into one, removing repeats and keeping ever"
+  },
+  {
+   "name": "word merge = MRG",
+   "pql": "merge(@notes.md)",
+   "check": "same",
+   "value": "MRG(@notes.md)"
+  },
+  {
+   "name": "DCMP (decompose) states its job",
+   "pql": "DCMP(@notes.md)",
+   "check": "has",
+   "value": "Break it down into its parts, and those into smaller parts, "
+  },
+  {
+   "name": "word decompose = DCMP",
+   "pql": "decompose(@notes.md)",
+   "check": "same",
+   "value": "DCMP(@notes.md)"
+  },
+  {
+   "name": "ABS (abstract) states its job",
+   "pql": "ABS(@notes.md)",
+   "check": "has",
+   "value": "Abstract it: strip the specifics and state the general patte"
+  },
+  {
+   "name": "word abstract = ABS",
+   "pql": "abstract(@notes.md)",
+   "check": "same",
+   "value": "ABS(@notes.md)"
+  },
+  {
+   "name": "FIX (fix) states its job",
+   "pql": "FIX(@notes.md)",
+   "check": "has",
+   "value": "Fix the errors in it and change nothing else. Then list each"
+  },
+  {
+   "name": "word fix = FIX",
+   "pql": "fix(@notes.md)",
+   "check": "same",
+   "value": "FIX(@notes.md)"
+  },
+  {
+   "name": "REFAC (refactor) states its job",
+   "pql": "REFAC(@notes.md)",
+   "check": "has",
+   "value": "Refactor the code: same behavior, cleaner structure."
+  },
+  {
+   "name": "word refactor = REFAC",
+   "pql": "refactor(@notes.md)",
+   "check": "same",
+   "value": "REFAC(@notes.md)"
+  },
+  {
+   "name": "FMT (format) states its job",
+   "pql": "FMT(@notes.md)",
+   "check": "has",
+   "value": "Reformat it into the requested layout without changing its c"
+  },
+  {
+   "name": "word format = FMT",
+   "pql": "format(@notes.md)",
+   "check": "same",
+   "value": "FMT(@notes.md)"
+  },
+  {
+   "name": "OUTL (outline) states its job",
+   "pql": "OUTL(@notes.md)",
+   "check": "has",
+   "value": "Turn it into an outline of its structure."
+  },
+  {
+   "name": "word outline = OUTL",
+   "pql": "outline(@notes.md)",
+   "check": "same",
+   "value": "OUTL(@notes.md)"
+  },
+  {
+   "name": "GEN (generate) states its job",
+   "pql": "GEN(@notes.md)",
+   "check": "has",
+   "value": "Create what is asked for, meeting every constraint."
+  },
+  {
+   "name": "word generate = GEN",
+   "pql": "generate(@notes.md)",
+   "check": "same",
+   "value": "GEN(@notes.md)"
+  },
+  {
+   "name": "IDEA (brainstorm) states its job",
+   "pql": "IDEA(@notes.md)",
+   "check": "has",
+   "value": "Brainstorm distinct ideas for it, varied, not small variatio"
+  },
+  {
+   "name": "word brainstorm = IDEA",
+   "pql": "brainstorm(@notes.md)",
+   "check": "same",
+   "value": "IDEA(@notes.md)"
+  },
+  {
+   "name": "PLAN (plan) states its job",
+   "pql": "PLAN(@notes.md)",
+   "check": "has",
+   "value": "Make a step-by-step plan to do it: each step concrete, in or"
+  },
+  {
+   "name": "word plan = PLAN",
+   "pql": "plan(@notes.md)",
+   "check": "same",
+   "value": "PLAN(@notes.md)"
+  },
+  {
+   "name": "ANS (answer) states its job",
+   "pql": "ANS(@notes.md)",
+   "check": "has",
+   "value": "Answer the question directly first, then support it."
+  },
+  {
+   "name": "word answer = ANS",
+   "pql": "answer(@notes.md)",
+   "check": "same",
+   "value": "ANS(@notes.md)"
+  },
+  {
+   "name": "QS (questions) states its job",
+   "pql": "QS(@notes.md)",
+   "check": "has",
+   "value": "Write the questions that most need answering about it."
+  },
+  {
+   "name": "word questions = QS",
+   "pql": "questions(@notes.md)",
+   "check": "same",
+   "value": "QS(@notes.md)"
+  },
+  {
+   "name": "EX (examples) states its job",
+   "pql": "EX(@notes.md)",
+   "check": "has",
+   "value": "Give concrete examples of it."
+  },
+  {
+   "name": "word examples = EX",
+   "pql": "examples(@notes.md)",
+   "check": "same",
+   "value": "EX(@notes.md)"
+  },
+  {
+   "name": "TEST (tests) states its job",
+   "pql": "TEST(@notes.md)",
+   "check": "has",
+   "value": "Write tests for it: normal cases, edge cases and failure cas"
+  },
+  {
+   "name": "word tests = TEST",
+   "pql": "tests(@notes.md)",
+   "check": "same",
+   "value": "TEST(@notes.md)"
+  },
+  {
+   "name": "DOC (document) states its job",
+   "pql": "DOC(@notes.md)",
+   "check": "has",
+   "value": "Write documentation for it: what it is, how to use it, input"
+  },
+  {
+   "name": "word document = DOC",
+   "pql": "document(@notes.md)",
+   "check": "same",
+   "value": "DOC(@notes.md)"
+  },
+  {
+   "name": "NAME (name) states its job",
+   "pql": "NAME(@notes.md)",
+   "check": "has",
+   "value": "Suggest names for it that are short, clear and fit what it d"
+  },
+  {
+   "name": "word name = NAME",
+   "pql": "name(@notes.md)",
+   "check": "same",
+   "value": "NAME(@notes.md)"
+  },
+  {
+   "name": "ANLG (analogy) states its job",
+   "pql": "ANLG(@notes.md)",
+   "check": "has",
+   "value": "Find how nature or existing systems solve the same problem, "
+  },
+  {
+   "name": "word analogy = ANLG",
+   "pql": "analogy(@notes.md)",
+   "check": "same",
+   "value": "ANLG(@notes.md)"
+  },
+  {
+   "name": "ALT (alternatives) states its job",
+   "pql": "ALT(@notes.md)",
+   "check": "has",
+   "value": "Give alternative ways to do it, each with its main trade-off"
+  },
+  {
+   "name": "word alternatives = ALT",
+   "pql": "alternatives(@notes.md)",
+   "check": "same",
+   "value": "ALT(@notes.md)"
+  },
+  {
+   "name": "CODE (implement) states its job",
+   "pql": "CODE(@notes.md)",
+   "check": "has",
+   "value": "Write working code that does it."
+  },
+  {
+   "name": "word implement = CODE",
+   "pql": "implement(@notes.md)",
+   "check": "same",
+   "value": "CODE(@notes.md)"
+  },
+  {
+   "name": "PICK (choose) states its job",
+   "pql": "PICK(@notes.md)",
+   "check": "has",
+   "value": "Choose the single best option and say why it beats the other"
+  },
+  {
+   "name": "word choose = PICK",
+   "pql": "choose(@notes.md)",
+   "check": "same",
+   "value": "PICK(@notes.md)"
+  },
+  {
+   "name": "RANK (rank) states its job",
+   "pql": "RANK(@notes.md)",
+   "check": "has",
+   "value": "Rank the options from best to worst, with a reason for each "
+  },
+  {
+   "name": "word rank = RANK",
+   "pql": "rank(@notes.md)",
+   "check": "same",
+   "value": "RANK(@notes.md)"
+  },
+  {
+   "name": "PRIO (prioritize) states its job",
+   "pql": "PRIO(@notes.md)",
+   "check": "has",
+   "value": "Order the items by what should be done first: impact against"
+  },
+  {
+   "name": "word prioritize = PRIO",
+   "pql": "prioritize(@notes.md)",
+   "check": "same",
+   "value": "PRIO(@notes.md)"
+  },
+  {
+   "name": "REC (recommend) states its job",
+   "pql": "REC(@notes.md)",
+   "check": "has",
+   "value": "Give one recommendation and the reason. No survey of options"
+  },
+  {
+   "name": "word recommend = REC",
+   "pql": "recommend(@notes.md)",
+   "check": "same",
+   "value": "REC(@notes.md)"
+  },
+  {
+   "name": "DEC (decide) states its job",
+   "pql": "DEC(@notes.md)",
+   "check": "has",
+   "value": "Decide yes or no."
+  },
+  {
+   "name": "word decide = DEC",
+   "pql": "decide(@notes.md)",
+   "check": "same",
+   "value": "DEC(@notes.md)"
+  },
+  {
+   "name": "TRADE (trade-offs) states its job",
+   "pql": "TRADE(@notes.md)",
+   "check": "has",
+   "value": "Lay out the trade-offs: what each choice gains and what it c"
+  },
+  {
+   "name": "word trade-offs = TRADE",
+   "pql": "trade-offs(@notes.md)",
+   "check": "same",
+   "value": "TRADE(@notes.md)"
+  },
+  {
+   "name": "CHK (check) states its job",
+   "pql": "CHK(@notes.md)",
+   "check": "has",
+   "value": "Check whether it meets the condition."
+  },
+  {
+   "name": "word check = CHK",
+   "pql": "check(@notes.md)",
+   "check": "same",
+   "value": "CHK(@notes.md)"
+  },
+  {
+   "name": "PROVE (prove) states its job",
+   "pql": "PROVE(@notes.md)",
+   "check": "has",
+   "value": "Prove or disprove it step by step; every step follows from t"
+  },
+  {
+   "name": "word prove = PROVE",
+   "pql": "prove(@notes.md)",
+   "check": "same",
+   "value": "PROVE(@notes.md)"
+  },
+  {
+   "name": "CONS (consistency) states its job",
+   "pql": "CONS(@notes.md)",
+   "check": "has",
+   "value": "Find where it contradicts itself or the given source."
+  },
+  {
+   "name": "word consistency = CONS",
+   "pql": "consistency(@notes.md)",
+   "check": "same",
+   "value": "CONS(@notes.md)"
+  },
+  {
+   "name": "VALID (validate) states its job",
+   "pql": "VALID(@notes.md)",
+   "check": "has",
+   "value": "Validate it against its rules or schema and list every viola"
+  },
+  {
+   "name": "word validate = VALID",
+   "pql": "validate(@notes.md)",
+   "check": "same",
+   "value": "VALID(@notes.md)"
+  },
+  {
+   "name": "BOUND (bound) states its job",
+   "pql": "BOUND(@notes.md)",
+   "check": "has",
+   "value": "Find a provable limit: what can't be done here, or the best "
+  },
+  {
+   "name": "word bound = BOUND",
+   "pql": "bound(@notes.md)",
+   "check": "same",
+   "value": "BOUND(@notes.md)"
+  },
+  {
+   "name": "DEF (define) states its job",
+   "pql": "DEF(@notes.md)",
+   "check": "has",
+   "value": "Define it precisely: what it is, what it is not, and one exa"
+  },
+  {
+   "name": "word define = DEF",
+   "pql": "define(@notes.md)",
+   "check": "same",
+   "value": "DEF(@notes.md)"
+  },
+  {
+   "name": "EST (estimate) states its job",
+   "pql": "EST(@notes.md)",
+   "check": "has",
+   "value": "Estimate it, showing the numbers used and the range of error"
+  },
+  {
+   "name": "word estimate = EST",
+   "pql": "estimate(@notes.md)",
+   "check": "same",
+   "value": "EST(@notes.md)"
+  },
+  {
+   "name": "CTX (context) states its job",
+   "pql": "CTX(@notes.md)",
+   "check": "has",
+   "value": "Take this as background for the steps that follow; do not ac"
+  },
+  {
+   "name": "word context = CTX",
+   "pql": "context(@notes.md)",
+   "check": "same",
+   "value": "CTX(@notes.md)"
+  },
+  {
+   "name": "ROLE (act as) states its job",
+   "pql": "ROLE(@notes.md)",
+   "check": "has",
+   "value": "Act as the given role for the steps that follow."
+  },
+  {
+   "name": "STEP (reason) states its job",
+   "pql": "STEP(@notes.md)",
+   "check": "has",
+   "value": "Work through it step by step, showing each step."
+  },
+  {
+   "name": "word reason = STEP",
+   "pql": "reason(@notes.md)",
+   "check": "same",
+   "value": "STEP(@notes.md)"
+  },
+  {
+   "name": "ASK (clarify) states its job",
+   "pql": "ASK(@notes.md)",
+   "check": "has",
+   "value": "Before doing anything, ask the questions needed to do it rig"
+  },
+  {
+   "name": "word clarify = ASK",
+   "pql": "clarify(@notes.md)",
+   "check": "same",
+   "value": "ASK(@notes.md)"
+  },
+  {
+   "name": "CONF (confidence) states its job",
+   "pql": "CONF(@notes.md)",
+   "check": "has",
+   "value": "Say how confident you are in it (0-100%) and what would chan"
+  },
+  {
+   "name": "word confidence = CONF",
+   "pql": "confidence(@notes.md)",
+   "check": "same",
+   "value": "CONF(@notes.md)"
+  },
+  {
+   "name": "TEACH (teach) states its job",
+   "pql": "TEACH(@notes.md)",
+   "check": "has",
+   "value": "Teach it as a lesson, from what the learner already knows up"
+  },
+  {
+   "name": "word teach = TEACH",
+   "pql": "teach(@notes.md)",
+   "check": "same",
+   "value": "TEACH(@notes.md)"
+  },
+  {
+   "name": "QUIZ (quiz) states its job",
+   "pql": "QUIZ(@notes.md)",
+   "check": "has",
+   "value": "Write quiz questions that test real understanding, not recal"
+  },
+  {
+   "name": "word quiz = QUIZ",
+   "pql": "quiz(@notes.md)",
+   "check": "same",
+   "value": "QUIZ(@notes.md)"
+  },
+  {
+   "name": "FLASH (flashcards) states its job",
+   "pql": "FLASH(@notes.md)",
+   "check": "has",
+   "value": "Turn it into flashcards: one fact or idea per card, a short "
+  },
+  {
+   "name": "word flashcards = FLASH",
+   "pql": "flashcards(@notes.md)",
+   "check": "same",
+   "value": "FLASH(@notes.md)"
+  },
+  {
+   "name": "SRS (spaced-repetition) states its job",
+   "pql": "SRS(@notes.md)",
+   "check": "has",
+   "value": "Make a spaced-repetition schedule for it: what to review on "
+  },
+  {
+   "name": "word spaced-repetition = SRS",
+   "pql": "spaced-repetition(@notes.md)",
+   "check": "same",
+   "value": "SRS(@notes.md)"
+  },
+  {
+   "name": "ROAD (roadmap) states its job",
+   "pql": "ROAD(@notes.md)",
+   "check": "has",
+   "value": "Lay out a roadmap from zero to mastery: the stages in order,"
+  },
+  {
+   "name": "word roadmap = ROAD",
+   "pql": "roadmap(@notes.md)",
+   "check": "same",
+   "value": "ROAD(@notes.md)"
+  },
+  {
+   "name": "DEEP (go-deeper) states its job",
+   "pql": "DEEP(@notes.md)",
+   "check": "has",
+   "value": "Go one level deeper than the input: the mechanisms, edge cas"
+  },
+  {
+   "name": "word go-deeper = DEEP",
+   "pql": "go-deeper(@notes.md)",
+   "check": "same",
+   "value": "DEEP(@notes.md)"
+  },
+  {
+   "name": "MNEM (mnemonic) states its job",
+   "pql": "MNEM(@notes.md)",
+   "check": "has",
+   "value": "Make memory aids for it: mnemonics, acronyms, images or stor"
+  },
+  {
+   "name": "word mnemonic = MNEM",
+   "pql": "mnemonic(@notes.md)",
+   "check": "same",
+   "value": "MNEM(@notes.md)"
+  },
+  {
+   "name": "MMAP (mind-map) states its job",
+   "pql": "MMAP(@notes.md)",
+   "check": "has",
+   "value": "Turn it into a mind map: the central idea, its main branches"
+  },
+  {
+   "name": "word mind-map = MMAP",
+   "pql": "mind-map(@notes.md)",
+   "check": "same",
+   "value": "MMAP(@notes.md)"
+  },
+  {
+   "name": "GLOS (glossary) states its job",
+   "pql": "GLOS(@notes.md)",
+   "check": "has",
+   "value": "Make a glossary of its terms: each term with a plain one-lin"
+  },
+  {
+   "name": "word glossary = GLOS",
+   "pql": "glossary(@notes.md)",
+   "check": "same",
+   "value": "GLOS(@notes.md)"
+  },
+  {
+   "name": "DRILL (drill) states its job",
+   "pql": "DRILL(@notes.md)",
+   "check": "has",
+   "value": "Write practice drills for it, from easy to hard, each with i"
+  },
+  {
+   "name": "word drill = DRILL",
+   "pql": "drill(@notes.md)",
+   "check": "same",
+   "value": "DRILL(@notes.md)"
+  },
+  {
+   "name": "FEYN (feynman) states its job",
+   "pql": "FEYN(@notes.md)",
+   "check": "has",
+   "value": "Explain it as if teaching a beginner, then point out where t"
+  },
+  {
+   "name": "word feynman = FEYN",
+   "pql": "feynman(@notes.md)",
+   "check": "same",
+   "value": "FEYN(@notes.md)"
+  },
+  {
+   "name": "LEVEL (assess-level) states its job",
+   "pql": "LEVEL(@notes.md)",
+   "check": "has",
+   "value": "Work out the learner's level from what they wrote: what they"
+  },
+  {
+   "name": "word assess-level = LEVEL",
+   "pql": "assess-level(@notes.md)",
+   "check": "same",
+   "value": "LEVEL(@notes.md)"
+  },
+  {
+   "name": "SOLVE (solve) states its job",
+   "pql": "SOLVE(@notes.md)",
+   "check": "has",
+   "value": "Solve it, showing each step, then check the answer by puttin"
+  },
+  {
+   "name": "word solve = SOLVE",
+   "pql": "solve(@notes.md)",
+   "check": "same",
+   "value": "SOLVE(@notes.md)"
+  },
+  {
+   "name": "FORMAL (formalize) states its job",
+   "pql": "FORMAL(@notes.md)",
+   "check": "has",
+   "value": "Write it in formal notation: define every symbol, then state"
+  },
+  {
+   "name": "word formalize = FORMAL",
+   "pql": "formalize(@notes.md)",
+   "check": "same",
+   "value": "FORMAL(@notes.md)"
+  },
+  {
+   "name": "DERIV (derive) states its job",
+   "pql": "DERIV(@notes.md)",
+   "check": "has",
+   "value": "Derive the result from first principles, one justified step "
+  },
+  {
+   "name": "word derive = DERIV",
+   "pql": "derive(@notes.md)",
+   "check": "same",
+   "value": "DERIV(@notes.md)"
+  },
+  {
+   "name": "CALC (calculate) states its job",
+   "pql": "CALC(@notes.md)",
+   "check": "has",
+   "value": "Calculate the exact value, showing the working and the units"
+  },
+  {
+   "name": "word calculate = CALC",
+   "pql": "calculate(@notes.md)",
+   "check": "same",
+   "value": "CALC(@notes.md)"
+  },
+  {
+   "name": "OPT (optimize) states its job",
+   "pql": "OPT(@notes.md)",
+   "check": "has",
+   "value": "Find the best choice under the constraints: state the object"
+  },
+  {
+   "name": "word optimize = OPT",
+   "pql": "optimize(@notes.md)",
+   "check": "same",
+   "value": "OPT(@notes.md)"
+  },
+  {
+   "name": "MODEL (model) states its job",
+   "pql": "MODEL(@notes.md)",
+   "check": "has",
+   "value": "Build a mathematical model of it: the variables, how they re"
+  },
+  {
+   "name": "word model = MODEL",
+   "pql": "model(@notes.md)",
+   "check": "same",
+   "value": "MODEL(@notes.md)"
+  },
+  {
+   "name": "ENUM (enumerate) states its job",
+   "pql": "ENUM(@notes.md)",
+   "check": "has",
+   "value": "List every possibility systematically (cases, permutations, "
+  },
+  {
+   "name": "word enumerate = ENUM",
+   "pql": "enumerate(@notes.md)",
+   "check": "same",
+   "value": "ENUM(@notes.md)"
+  },
+  {
+   "name": "WAYS (count-ways) states its job",
+   "pql": "WAYS(@notes.md)",
+   "check": "has",
+   "value": "Count the ways it can happen (permutations, combinations, ar"
+  },
+  {
+   "name": "word count-ways = WAYS",
+   "pql": "count-ways(@notes.md)",
+   "check": "same",
+   "value": "WAYS(@notes.md)"
+  },
+  {
+   "name": "PROB (probability) states its job",
+   "pql": "PROB(@notes.md)",
+   "check": "has",
+   "value": "Work out the probability, stating the model and every assump"
+  },
+  {
+   "name": "word probability = PROB",
+   "pql": "probability(@notes.md)",
+   "check": "same",
+   "value": "PROB(@notes.md)"
+  },
+  {
+   "name": "STAT (statistics) states its job",
+   "pql": "STAT(@notes.md)",
+   "check": "has",
+   "value": "Describe it statistically: centre, spread, shape and outlier"
+  },
+  {
+   "name": "word statistics = STAT",
+   "pql": "statistics(@notes.md)",
+   "check": "same",
+   "value": "STAT(@notes.md)"
+  },
+  {
+   "name": "SYM (symmetry) states its job",
+   "pql": "SYM(@notes.md)",
+   "check": "has",
+   "value": "Find its symmetries and invariants: what stays the same unde"
+  },
+  {
+   "name": "word symmetry = SYM",
+   "pql": "symmetry(@notes.md)",
+   "check": "same",
+   "value": "SYM(@notes.md)"
+  },
+  {
+   "name": "FRAC (fractal) states its job",
+   "pql": "FRAC(@notes.md)",
+   "check": "has",
+   "value": "Find self-similar structure in it: the pattern that repeats "
+  },
+  {
+   "name": "word fractal = FRAC",
+   "pql": "fractal(@notes.md)",
+   "check": "same",
+   "value": "FRAC(@notes.md)"
+  },
+  {
+   "name": "GAME (game-theory) states its job",
+   "pql": "GAME(@notes.md)",
+   "check": "has",
+   "value": "Analyse it as a game: the players, their moves and payoffs, "
+  },
+  {
+   "name": "word game-theory = GAME",
+   "pql": "game-theory(@notes.md)",
+   "check": "same",
+   "value": "GAME(@notes.md)"
+  },
+  {
+   "name": "GRAPH (graph) states its job",
+   "pql": "GRAPH(@notes.md)",
+   "check": "has",
+   "value": "Model it as a graph: the nodes, the edges and what they mean"
+  },
+  {
+   "name": "word graph = GRAPH",
+   "pql": "graph(@notes.md)",
+   "check": "same",
+   "value": "GRAPH(@notes.md)"
+  },
+  {
+   "name": "DIM (dimensions) states its job",
+   "pql": "DIM(@notes.md)",
+   "check": "has",
+   "value": "Check units and dimensions: every quantity's units, and whet"
+  },
+  {
+   "name": "word dimensions = DIM",
+   "pql": "dimensions(@notes.md)",
+   "check": "same",
+   "value": "DIM(@notes.md)"
+  },
+  {
+   "name": "EQUIV (equivalent) states its job",
+   "pql": "EQUIV(@notes.md)",
+   "check": "has",
+   "value": "Decide whether the inputs are equivalent: prove it, or give "
+  },
+  {
+   "name": "word equivalent = EQUIV",
+   "pql": "equivalent(@notes.md)",
+   "check": "same",
+   "value": "EQUIV(@notes.md)"
+  },
+  {
+   "name": "CEX (counterexample) states its job",
+   "pql": "CEX(@notes.md)",
+   "check": "has",
+   "value": "Find counterexamples: concrete cases where the claim fails."
+  },
+  {
+   "name": "word counterexample = CEX",
+   "pql": "counterexample(@notes.md)",
+   "check": "same",
+   "value": "CEX(@notes.md)"
+  },
+  {
+   "name": "VERIF (verify) states its job",
+   "pql": "VERIF(@notes.md)",
+   "check": "has",
+   "value": "Verify each claim by checking it directly (run it, test it, "
+  },
+  {
+   "name": "word verify = VERIF",
+   "pql": "verify(@notes.md)",
+   "check": "same",
+   "value": "VERIF(@notes.md)"
+  },
+  {
+   "name": "SORT (sort) states its job",
+   "pql": "SORT(@notes.md)",
+   "check": "has",
+   "value": "Sort the items by the given key, and say which order was use"
+  },
+  {
+   "name": "word sort = SORT",
+   "pql": "sort(@notes.md)",
+   "check": "same",
+   "value": "SORT(@notes.md)"
+  },
+  {
+   "name": "FILT (filter) states its job",
+   "pql": "FILT(@notes.md)",
+   "check": "has",
+   "value": "Keep only the items that meet the condition, and say how man"
+  },
+  {
+   "name": "word filter = FILT",
+   "pql": "filter(@notes.md)",
+   "check": "same",
+   "value": "FILT(@notes.md)"
+  },
+  {
+   "name": "GRP (group) states its job",
+   "pql": "GRP(@notes.md)",
+   "check": "has",
+   "value": "Group the items by the given key, with a heading and a count"
+  },
+  {
+   "name": "word group = GRP",
+   "pql": "group(@notes.md)",
+   "check": "same",
+   "value": "GRP(@notes.md)"
+  },
+  {
+   "name": "DEDUP (dedupe) states its job",
+   "pql": "DEDUP(@notes.md)",
+   "check": "has",
+   "value": "Remove duplicates and near-duplicates, keeping the best vers"
+  },
+  {
+   "name": "word dedupe = DEDUP",
+   "pql": "dedupe(@notes.md)",
+   "check": "same",
+   "value": "DEDUP(@notes.md)"
+  },
+  {
+   "name": "JOIN (join) states its job",
+   "pql": "JOIN(@notes.md)",
+   "check": "has",
+   "value": "Join the inputs on their shared key into one table, and list"
+  },
+  {
+   "name": "word join = JOIN",
+   "pql": "join(@notes.md)",
+   "check": "same",
+   "value": "JOIN(@notes.md)"
+  },
+  {
+   "name": "PARSE (parse) states its job",
+   "pql": "PARSE(@notes.md)",
+   "check": "has",
+   "value": "Parse it into structured data with clear field names."
+  },
+  {
+   "name": "word parse = PARSE",
+   "pql": "parse(@notes.md)",
+   "check": "same",
+   "value": "PARSE(@notes.md)"
+  },
+  {
+   "name": "SCHEMA (schema) states its job",
+   "pql": "SCHEMA(@notes.md)",
+   "check": "has",
+   "value": "Infer its schema: every field, its type, whether it can be m"
+  },
+  {
+   "name": "word schema = SCHEMA",
+   "pql": "schema(@notes.md)",
+   "check": "same",
+   "value": "SCHEMA(@notes.md)"
+  },
+  {
+   "name": "QUERY (query) states its job",
+   "pql": "QUERY(@notes.md)",
+   "check": "has",
+   "value": "Answer the query over the data, showing the rows that matter"
+  },
+  {
+   "name": "word query = QUERY",
+   "pql": "query(@notes.md)",
+   "check": "same",
+   "value": "QUERY(@notes.md)"
+  },
+  {
+   "name": "DIFF (diff) states its job",
+   "pql": "DIFF(@notes.md)",
+   "check": "has",
+   "value": "Show exactly what changed between the inputs, and nothing el"
+  },
+  {
+   "name": "word diff = DIFF",
+   "pql": "diff(@notes.md)",
+   "check": "same",
+   "value": "DIFF(@notes.md)"
+  },
+  {
+   "name": "NORM (normalize) states its job",
+   "pql": "NORM(@notes.md)",
+   "check": "has",
+   "value": "Normalize it to one consistent form: spelling, units, format"
+  },
+  {
+   "name": "word normalize = NORM",
+   "pql": "normalize(@notes.md)",
+   "check": "same",
+   "value": "NORM(@notes.md)"
+  },
+  {
+   "name": "TAG (tag) states its job",
+   "pql": "TAG(@notes.md)",
+   "check": "has",
+   "value": "Tag each item with short labels for what it is about."
+  },
+  {
+   "name": "word tag = TAG",
+   "pql": "tag(@notes.md)",
+   "check": "same",
+   "value": "TAG(@notes.md)"
+  },
+  {
+   "name": "SIM (similarity) states its job",
+   "pql": "SIM(@notes.md)",
+   "check": "has",
+   "value": "Score how similar each pair of items is (0 to 1) and say wha"
+  },
+  {
+   "name": "word similarity = SIM",
+   "pql": "similarity(@notes.md)",
+   "check": "same",
+   "value": "SIM(@notes.md)"
+  },
+  {
+   "name": "CLUS (cluster) states its job",
+   "pql": "CLUS(@notes.md)",
+   "check": "has",
+   "value": "Cluster the items into natural groups, name each group, and "
+  },
+  {
+   "name": "word cluster = CLUS",
+   "pql": "cluster(@notes.md)",
+   "check": "same",
+   "value": "CLUS(@notes.md)"
+  },
+  {
+   "name": "VEC (vectorize) states its job",
+   "pql": "VEC(@notes.md)",
+   "check": "has",
+   "value": "Describe each item as a vector of named features scored 0 to"
+  },
+  {
+   "name": "word vectorize = VEC",
+   "pql": "vectorize(@notes.md)",
+   "check": "same",
+   "value": "VEC(@notes.md)"
+  },
+  {
+   "name": "NEAR (nearest) states its job",
+   "pql": "NEAR(@notes.md)",
+   "check": "has",
+   "value": "Find the items nearest in meaning to the target, ranked, wit"
+  },
+  {
+   "name": "word nearest = NEAR",
+   "pql": "nearest(@notes.md)",
+   "check": "same",
+   "value": "NEAR(@notes.md)"
+  },
+  {
+   "name": "REDU (reduce) states its job",
+   "pql": "REDU(@notes.md)",
+   "check": "has",
+   "value": "Combine all the items into one result (a total, a consensus "
+  },
+  {
+   "name": "word reduce = REDU",
+   "pql": "reduce(@notes.md)",
+   "check": "same",
+   "value": "REDU(@notes.md)"
+  },
+  {
+   "name": "SAMP (sample) states its job",
+   "pql": "SAMP(@notes.md)",
+   "check": "has",
+   "value": "Pick a representative sample of the items and say how it was"
+  },
+  {
+   "name": "word sample = SAMP",
+   "pql": "sample(@notes.md)",
+   "check": "same",
+   "value": "SAMP(@notes.md)"
+  },
+  {
+   "name": "SIMU (simulate) states its job",
+   "pql": "SIMU(@notes.md)",
+   "check": "has",
+   "value": "Simulate it step by step: the state at each step, and where "
+  },
+  {
+   "name": "word simulate = SIMU",
+   "pql": "simulate(@notes.md)",
+   "check": "same",
+   "value": "SIMU(@notes.md)"
+  },
+  {
+   "name": "TRACE (trace) states its job",
+   "pql": "TRACE(@notes.md)",
+   "check": "has",
+   "value": "Trace its execution or flow by hand: each step, the values a"
+  },
+  {
+   "name": "word trace = TRACE",
+   "pql": "trace(@notes.md)",
+   "check": "same",
+   "value": "TRACE(@notes.md)"
+  },
+  {
+   "name": "BIGO (complexity) states its job",
+   "pql": "BIGO(@notes.md)",
+   "check": "has",
+   "value": "Work out its time and space complexity (Big-O), with the rea"
+  },
+  {
+   "name": "word complexity = BIGO",
+   "pql": "complexity(@notes.md)",
+   "check": "same",
+   "value": "BIGO(@notes.md)"
+  },
+  {
+   "name": "ALGO (algorithm) states its job",
+   "pql": "ALGO(@notes.md)",
+   "check": "has",
+   "value": "Design an algorithm for it: the steps, why it is correct, an"
+  },
+  {
+   "name": "word algorithm = ALGO",
+   "pql": "algorithm(@notes.md)",
+   "check": "same",
+   "value": "ALGO(@notes.md)"
+  },
+  {
+   "name": "ENCD (encode) states its job",
+   "pql": "ENCD(@notes.md)",
+   "check": "has",
+   "value": "Encode it in the requested scheme (cipher, encoding, compres"
+  },
+  {
+   "name": "word encode = ENCD",
+   "pql": "encode(@notes.md)",
+   "check": "same",
+   "value": "ENCD(@notes.md)"
+  },
+  {
+   "name": "DECD (decode) states its job",
+   "pql": "DECD(@notes.md)",
+   "check": "has",
+   "value": "Decode it, and say which scheme it was in."
+  },
+  {
+   "name": "word decode = DECD",
+   "pql": "decode(@notes.md)",
+   "check": "same",
+   "value": "DECD(@notes.md)"
+  },
+  {
+   "name": "INDEX (index) states its job",
+   "pql": "INDEX(@notes.md)",
+   "check": "has",
+   "value": "Build an index of it: every key term with where it appears."
+  },
+  {
+   "name": "word index = INDEX",
+   "pql": "index(@notes.md)",
+   "check": "same",
+   "value": "INDEX(@notes.md)"
+  },
+  {
+   "name": "HYP (hypothesis) states its job",
+   "pql": "HYP(@notes.md)",
+   "check": "has",
+   "value": "State falsifiable hypotheses about it, each with the result "
+  },
+  {
+   "name": "word hypothesis = HYP",
+   "pql": "hypothesis(@notes.md)",
+   "check": "same",
+   "value": "HYP(@notes.md)"
+  },
+  {
+   "name": "EXP (experiment) states its job",
+   "pql": "EXP(@notes.md)",
+   "check": "has",
+   "value": "Design an experiment to test it: question, hypothesis, varia"
+  },
+  {
+   "name": "word experiment = EXP",
+   "pql": "experiment(@notes.md)",
+   "check": "same",
+   "value": "EXP(@notes.md)"
+  },
+  {
+   "name": "ABL (ablate) states its job",
+   "pql": "ABL(@notes.md)",
+   "check": "has",
+   "value": "Plan ablations: remove or change one part at a time and say "
+  },
+  {
+   "name": "word ablate = ABL",
+   "pql": "ablate(@notes.md)",
+   "check": "same",
+   "value": "ABL(@notes.md)"
+  },
+  {
+   "name": "BASE (baselines) states its job",
+   "pql": "BASE(@notes.md)",
+   "check": "has",
+   "value": "Name the baselines it must beat, including the simplest one,"
+  },
+  {
+   "name": "word baselines = BASE",
+   "pql": "baselines(@notes.md)",
+   "check": "same",
+   "value": "BASE(@notes.md)"
+  },
+  {
+   "name": "LIT (literature) states its job",
+   "pql": "LIT(@notes.md)",
+   "check": "has",
+   "value": "Review what is known about it: the key works, what each foun"
+  },
+  {
+   "name": "word literature = LIT",
+   "pql": "literature(@notes.md)",
+   "check": "same",
+   "value": "LIT(@notes.md)"
+  },
+  {
+   "name": "SOTA (state-of-the-art) states its job",
+   "pql": "SOTA(@notes.md)",
+   "check": "has",
+   "value": "Summarize the state of the art: the best current methods, th"
+  },
+  {
+   "name": "word state-of-the-art = SOTA",
+   "pql": "state-of-the-art(@notes.md)",
+   "check": "same",
+   "value": "SOTA(@notes.md)"
+  },
+  {
+   "name": "OPEN (open-problems) states its job",
+   "pql": "OPEN(@notes.md)",
+   "check": "has",
+   "value": "List the open problems: what nobody has solved yet, and why "
+  },
+  {
+   "name": "word open-problems = OPEN",
+   "pql": "open-problems(@notes.md)",
+   "check": "same",
+   "value": "OPEN(@notes.md)"
+  },
+  {
+   "name": "ATTK (attack) states its job",
+   "pql": "ATTK(@notes.md)",
+   "check": "has",
+   "value": "Attack the open problem: decompose it, try known methods, lo"
+  },
+  {
+   "name": "word attack = ATTK",
+   "pql": "attack(@notes.md)",
+   "check": "same",
+   "value": "ATTK(@notes.md)"
+  },
+  {
+   "name": "STATUS (honest-status) states its job",
+   "pql": "STATUS(@notes.md)",
+   "check": "has",
+   "value": "Label each part with its honest status, SOLVED, PARTIAL, WOR"
+  },
+  {
+   "name": "word honest-status = STATUS",
+   "pql": "honest-status(@notes.md)",
+   "check": "same",
+   "value": "STATUS(@notes.md)"
+  },
+  {
+   "name": "REPRO (reproduce) states its job",
+   "pql": "REPRO(@notes.md)",
+   "check": "has",
+   "value": "Check it can be reproduced: what is needed, the exact steps,"
+  },
+  {
+   "name": "word reproduce = REPRO",
+   "pql": "reproduce(@notes.md)",
+   "check": "same",
+   "value": "REPRO(@notes.md)"
+  },
+  {
+   "name": "THREAT (threats) states its job",
+   "pql": "THREAT(@notes.md)",
+   "check": "has",
+   "value": "List the threats to validity: confounds, leaks, small sample"
+  },
+  {
+   "name": "word threats = THREAT",
+   "pql": "threats(@notes.md)",
+   "check": "same",
+   "value": "THREAT(@notes.md)"
+  },
+  {
+   "name": "METR (metrics) states its job",
+   "pql": "METR(@notes.md)",
+   "check": "has",
+   "value": "Pick the metrics that show whether it works: how to measure "
+  },
+  {
+   "name": "word metrics = METR",
+   "pql": "metrics(@notes.md)",
+   "check": "same",
+   "value": "METR(@notes.md)"
+  },
+  {
+   "name": "PEER (peer-review) states its job",
+   "pql": "PEER(@notes.md)",
+   "check": "has",
+   "value": "Peer-review it as a tough reviewer: the claims, the evidence"
+  },
+  {
+   "name": "word peer-review = PEER",
+   "pql": "peer-review(@notes.md)",
+   "check": "same",
+   "value": "PEER(@notes.md)"
+  },
+  {
+   "name": "PAPER (write-up) states its job",
+   "pql": "PAPER(@notes.md)",
+   "check": "has",
+   "value": "Write it up as a paper: title, claim, method, evidence, rela"
+  },
+  {
+   "name": "word write-up = PAPER",
+   "pql": "write-up(@notes.md)",
+   "check": "same",
+   "value": "PAPER(@notes.md)"
+  },
+  {
+   "name": "SPEC (spec) states its job",
+   "pql": "SPEC(@notes.md)",
+   "check": "has",
+   "value": "Write a spec for it: purpose, inputs, outputs, constraints, "
+  },
+  {
+   "name": "word spec = SPEC",
+   "pql": "spec(@notes.md)",
+   "check": "same",
+   "value": "SPEC(@notes.md)"
+  },
+  {
+   "name": "ARCH (architecture) states its job",
+   "pql": "ARCH(@notes.md)",
+   "check": "has",
+   "value": "Design its architecture: the parts, how information flows be"
+  },
+  {
+   "name": "word architecture = ARCH",
+   "pql": "architecture(@notes.md)",
+   "check": "same",
+   "value": "ARCH(@notes.md)"
+  },
+  {
+   "name": "PROTO (prototype) states its job",
+   "pql": "PROTO(@notes.md)",
+   "check": "has",
+   "value": "Build the smallest working prototype that proves the idea."
+  },
+  {
+   "name": "word prototype = PROTO",
+   "pql": "prototype(@notes.md)",
+   "check": "same",
+   "value": "PROTO(@notes.md)"
+  },
+  {
+   "name": "PIPE (pipeline) states its job",
+   "pql": "PIPE(@notes.md)",
+   "check": "has",
+   "value": "Lay it out as a pipeline: the stages in order, what passes b"
+  },
+  {
+   "name": "word pipeline = PIPE",
+   "pql": "pipeline(@notes.md)",
+   "check": "same",
+   "value": "PIPE(@notes.md)"
+  },
+  {
+   "name": "API (interface) states its job",
+   "pql": "API(@notes.md)",
+   "check": "has",
+   "value": "Design its interface: the functions or endpoints, their inpu"
+  },
+  {
+   "name": "word interface = API",
+   "pql": "interface(@notes.md)",
+   "check": "same",
+   "value": "API(@notes.md)"
+  },
+  {
+   "name": "STD (standardize) states its job",
+   "pql": "STD(@notes.md)",
+   "check": "has",
+   "value": "Standardize its names and terms: one naming rule, applied to"
+  },
+  {
+   "name": "word standardize = STD",
+   "pql": "standardize(@notes.md)",
+   "check": "same",
+   "value": "STD(@notes.md)"
+  },
+  {
+   "name": "ACRO (acronyms) states its job",
+   "pql": "ACRO(@notes.md)",
+   "check": "has",
+   "value": "Make short, unique, searchable acronyms or codes for the ite"
+  },
+  {
+   "name": "word acronyms = ACRO",
+   "pql": "acronyms(@notes.md)",
+   "check": "same",
+   "value": "ACRO(@notes.md)"
+  },
+  {
+   "name": "SCALE (scale) states its job",
+   "pql": "SCALE(@notes.md)",
+   "check": "has",
+   "value": "Say what breaks as it grows 10x, 100x and 1000x, and how to "
+  },
+  {
+   "name": "word scale = SCALE",
+   "pql": "scale(@notes.md)",
+   "check": "same",
+   "value": "SCALE(@notes.md)"
+  },
+  {
+   "name": "DEBUG (debug) states its job",
+   "pql": "DEBUG(@notes.md)",
+   "check": "has",
+   "value": "Debug it: reproduce the problem, narrow it down, find the ca"
+  },
+  {
+   "name": "word debug = DEBUG",
+   "pql": "debug(@notes.md)",
+   "check": "same",
+   "value": "DEBUG(@notes.md)"
+  },
+  {
+   "name": "PERF (speed-up) states its job",
+   "pql": "PERF(@notes.md)",
+   "check": "has",
+   "value": "Find what makes it slow and how to make it faster, biggest w"
+  },
+  {
+   "name": "word speed-up = PERF",
+   "pql": "speed-up(@notes.md)",
+   "check": "same",
+   "value": "PERF(@notes.md)"
+  },
+  {
+   "name": "SEC (security-review) states its job",
+   "pql": "SEC(@notes.md)",
+   "check": "has",
+   "value": "Check its security: what can be attacked, how, how badly, an"
+  },
+  {
+   "name": "word security-review = SEC",
+   "pql": "security-review(@notes.md)",
+   "check": "same",
+   "value": "SEC(@notes.md)"
+  },
+  {
+   "name": "UX (usability) states its job",
+   "pql": "UX(@notes.md)",
+   "check": "has",
+   "value": "Review it from the user's side: where they get confused or s"
+  },
+  {
+   "name": "word usability = UX",
+   "pql": "usability(@notes.md)",
+   "check": "same",
+   "value": "UX(@notes.md)"
+  },
+  {
+   "name": "MOCK (mock-up) states its job",
+   "pql": "MOCK(@notes.md)",
+   "check": "has",
+   "value": "Sketch a mock-up of it: the layout, the parts, and what each"
+  },
+  {
+   "name": "word mock-up = MOCK",
+   "pql": "mock-up(@notes.md)",
+   "check": "same",
+   "value": "MOCK(@notes.md)"
+  },
+  {
+   "name": "DIAGRAM (diagram) states its job",
+   "pql": "DIAGRAM(@notes.md)",
+   "check": "has",
+   "value": "Draw it as a diagram (flowchart, sequence or structure), lab"
+  },
+  {
+   "name": "word diagram = DIAGRAM",
+   "pql": "diagram(@notes.md)",
+   "check": "same",
+   "value": "DIAGRAM(@notes.md)"
+  },
+  {
+   "name": "FIRST (first-principles) states its job",
+   "pql": "FIRST(@notes.md)",
+   "check": "has",
+   "value": "Rebuild it from first principles: the basic truths, and what"
+  },
+  {
+   "name": "word first-principles = FIRST",
+   "pql": "first-principles(@notes.md)",
+   "check": "same",
+   "value": "FIRST(@notes.md)"
+  },
+  {
+   "name": "NEED (need-check) states its job",
+   "pql": "NEED(@notes.md)",
+   "check": "has",
+   "value": "For each part ask: does it actually need this? Keep, cut or "
+  },
+  {
+   "name": "word need-check = NEED",
+   "pql": "need-check(@notes.md)",
+   "check": "same",
+   "value": "NEED(@notes.md)"
+  },
+  {
+   "name": "MUST (must-check) states its job",
+   "pql": "MUST(@notes.md)",
+   "check": "has",
+   "value": "For each part ask: does it have to be this way? Give the alt"
+  },
+  {
+   "name": "word must-check = MUST",
+   "pql": "must-check(@notes.md)",
+   "check": "same",
+   "value": "MUST(@notes.md)"
+  },
+  {
+   "name": "MUT (mutate) states its job",
+   "pql": "MUT(@notes.md)",
+   "check": "has",
+   "value": "Make variations of it: change one thing at a time (swap, inv"
+  },
+  {
+   "name": "word mutate = MUT",
+   "pql": "mutate(@notes.md)",
+   "check": "same",
+   "value": "MUT(@notes.md)"
+  },
+  {
+   "name": "WORK (workaround) states its job",
+   "pql": "WORK(@notes.md)",
+   "check": "has",
+   "value": "Find workarounds where no full solution exists; label each W"
+  },
+  {
+   "name": "word workaround = WORK",
+   "pql": "workaround(@notes.md)",
+   "check": "same",
+   "value": "WORK(@notes.md)"
+  },
+  {
+   "name": "INVT (invert) states its job",
+   "pql": "INVT(@notes.md)",
+   "check": "has",
+   "value": "Turn it around: work backwards from the goal, or ask how to "
+  },
+  {
+   "name": "word invert = INVT",
+   "pql": "invert(@notes.md)",
+   "check": "same",
+   "value": "INVT(@notes.md)"
+  },
+  {
+   "name": "PREM (pre-mortem) states its job",
+   "pql": "PREM(@notes.md)",
+   "check": "has",
+   "value": "Imagine it has already failed: list the most likely reasons,"
+  },
+  {
+   "name": "word pre-mortem = PREM",
+   "pql": "pre-mortem(@notes.md)",
+   "check": "same",
+   "value": "PREM(@notes.md)"
+  },
+  {
+   "name": "SCOPE (scope) states its job",
+   "pql": "SCOPE(@notes.md)",
+   "check": "has",
+   "value": "Set the scope: what is in, what is out, and why."
+  },
+  {
+   "name": "word scope = SCOPE",
+   "pql": "scope(@notes.md)",
+   "check": "same",
+   "value": "SCOPE(@notes.md)"
+  },
+  {
+   "name": "DRIFT (direction-check) states its job",
+   "pql": "DRIFT(@notes.md)",
+   "check": "has",
+   "value": "Check the work is still aimed at the goal: what advances it,"
+  },
+  {
+   "name": "word direction-check = DRIFT",
+   "pql": "direction-check(@notes.md)",
+   "check": "same",
+   "value": "DRIFT(@notes.md)"
+  },
+  {
+   "name": "STEEL (steelman) states its job",
+   "pql": "STEEL(@notes.md)",
+   "check": "has",
+   "value": "Give the strongest, fairest version of the other side's argu"
+  },
+  {
+   "name": "word steelman = STEEL",
+   "pql": "steelman(@notes.md)",
+   "check": "same",
+   "value": "STEEL(@notes.md)"
+  },
+  {
+   "name": "SYNTH (synthesize) states its job",
+   "pql": "SYNTH(@notes.md)",
+   "check": "has",
+   "value": "Synthesize the inputs into one new idea that none of them st"
+  },
+  {
+   "name": "word synthesize = SYNTH",
+   "pql": "synthesize(@notes.md)",
+   "check": "same",
+   "value": "SYNTH(@notes.md)"
+  },
+  {
+   "name": "DO (do) states its job",
+   "pql": "DO(@notes.md)",
+   "check": "has",
+   "value": "Do exactly what the instruction says, nothing more."
+  },
+  {
+   "name": "word do = DO",
+   "pql": "do(@notes.md)",
+   "check": "same",
+   "value": "DO(@notes.md)"
+  },
+  {
+   "name": "YES (get-yes) states its job",
+   "pql": "YES(@notes.md)",
+   "check": "has",
+   "value": "Stop and get the user's plain yes to this exact thing, at this "
+  },
+  {
+   "name": "word get-yes = YES",
+   "pql": "get-yes(@notes.md)",
+   "check": "same",
+   "value": "YES(@notes.md)"
+  },
+  {
+   "name": "LOG (log) states its job",
+   "pql": "LOG(@notes.md)",
+   "check": "has",
+   "value": "Log the action to the work log under your own name only: what"
+  },
+  {
+   "name": "word log = LOG",
+   "pql": "log(@notes.md)",
+   "check": "same",
+   "value": "LOG(@notes.md)"
+  },
+  {
+   "name": "BACKUP (back-up) states its job",
+   "pql": "BACKUP(@notes.md)",
+   "check": "has",
+   "value": "Look at it first, say why the change is safe, and save a cop"
+  },
+  {
+   "name": "word back-up = BACKUP",
+   "pql": "back-up(@notes.md)",
+   "check": "same",
+   "value": "BACKUP(@notes.md)"
+  },
+  {
+   "name": "SAVE (save-rule) states its job",
+   "pql": "SAVE(@notes.md)",
+   "check": "has",
+   "value": "Save the user's instruction as a rule (in the rules file and"
+  },
+  {
+   "name": "word save-rule = SAVE",
+   "pql": "save-rule(@notes.md)",
+   "check": "same",
+   "value": "SAVE(@notes.md)"
+  },
+  {
+   "name": "WATCH (watch) states its job",
+   "pql": "WATCH(@notes.md)",
+   "check": "has",
+   "value": "Attach a watcher to the long job and report the moment it en"
+  },
+  {
+   "name": "word watch = WATCH",
+   "pql": "watch(@notes.md)",
+   "check": "same",
+   "value": "WATCH(@notes.md)"
+  },
+  {
+   "name": "LIVE (live-check) states its job",
+   "pql": "LIVE(@notes.md)",
+   "check": "has",
+   "value": "Read the machine's state right now (free RAM, heat, what's r"
+  },
+  {
+   "name": "word live-check = LIVE",
+   "pql": "live-check(@notes.md)",
+   "check": "same",
+   "value": "LIVE(@notes.md)"
+  },
+  {
+   "name": "CLAIM (claim) states its job",
+   "pql": "CLAIM(@notes.md)",
+   "check": "has",
+   "value": "Claim the files on the shared claim board before editing the"
+  },
+  {
+   "name": "word claim = CLAIM",
+   "pql": "claim(@notes.md)",
+   "check": "same",
+   "value": "CLAIM(@notes.md)"
+  },
+  {
+   "name": "OPENF (open-for-user) states its job",
+   "pql": "OPENF(@notes.md)",
+   "check": "has",
+   "value": "Open the file for the user in their editor and say what it i"
+  },
+  {
+   "name": "word open-for-user = OPENF",
+   "pql": "open-for-user(@notes.md)",
+   "check": "same",
+   "value": "OPENF(@notes.md)"
+  },
+  {
+   "name": "TELL (tell) states its job",
+   "pql": "TELL(@notes.md)",
+   "check": "has",
+   "value": "Tell the user plainly, in short words, what happened and wha"
+  },
+  {
+   "name": "word tell = TELL",
+   "pql": "tell(@notes.md)",
+   "check": "same",
+   "value": "TELL(@notes.md)"
+  },
+  {
+   "name": "TESTUI (click-test) states its job",
+   "pql": "TESTUI(@notes.md)",
+   "check": "has",
+   "value": "Prove the build works with automated tests that click throug"
+  },
+  {
+   "name": "word click-test = TESTUI",
+   "pql": "click-test(@notes.md)",
+   "check": "same",
+   "value": "TESTUI(@notes.md)"
+  },
+  {
+   "name": "WRITE (write-file) states its job",
+   "pql": "WRITE(@notes.md)",
+   "check": "has",
+   "value": "Write the result to one file (name it with to=) as UTF-8, cr"
+  },
+  {
+   "name": "word write-file = WRITE",
+   "pql": "write-file(@notes.md)",
+   "check": "same",
+   "value": "WRITE(@notes.md)"
+  },
+  {
+   "name": "GIVEN (given) states its job",
+   "pql": "GIVEN(@notes.md)",
+   "check": "has",
+   "value": "Take this as a known fact for the rest of the work. It is co"
+  },
+  {
+   "name": "word given = GIVEN",
+   "pql": "given(@notes.md)",
+   "check": "same",
+   "value": "GIVEN(@notes.md)"
+  },
+  {
+   "name": "GOAL (goal) states its job",
+   "pql": "GOAL(@notes.md)",
+   "check": "has",
+   "value": "This is the aim the steps serve. Use it to choose between op"
+  },
+  {
+   "name": "word goal = GOAL",
+   "pql": "goal(@notes.md)",
+   "check": "same",
+   "value": "GOAL(@notes.md)"
+  },
+  {
+   "name": "SETTLE (settle) states its job",
+   "pql": "SETTLE(@notes.md)",
+   "check": "has",
+   "value": "Before you end, end or wait out every background task and pr"
+  },
+  {
+   "name": "word settle = SETTLE",
+   "pql": "settle(@notes.md)",
+   "check": "same",
+   "value": "SETTLE(@notes.md)"
+  },
+  {
+   "name": "UPKEEP (upkeep) states its job",
+   "pql": "UPKEEP(@notes.md)",
+   "check": "has",
+   "value": "Keep this current as the work goes: in the same turn anythin"
+  },
+  {
+   "name": "word upkeep = UPKEEP",
+   "pql": "upkeep(@notes.md)",
+   "check": "same",
+   "value": "UPKEEP(@notes.md)"
+  },
+  {
+   "name": "READ (read) states its job",
+   "pql": "READ(@notes.md)",
+   "check": "has",
+   "value": "Open and read this file (or source) in full now, before the "
+  },
+  {
+   "name": "word read = READ",
+   "pql": "read(@notes.md)",
+   "check": "same",
+   "value": "READ(@notes.md)"
+  },
+  {
+   "name": "BG (background) states its job",
+   "pql": "BG(@notes.md)",
+   "check": "has",
+   "value": "This work runs too long for one run (about 10 min or more). "
+  },
+  {
+   "name": "word background = BG",
+   "pql": "background(@notes.md)",
+   "check": "same",
+   "value": "BG(@notes.md)"
+  },
+  {
+   "name": "STOP (stop) states its job",
+   "pql": "STOP(@notes.md)",
+   "check": "has",
+   "value": "Stop here: don't go on with the work and start nothing new. "
+  },
+  {
+   "name": "word stop = STOP",
+   "pql": "stop(@notes.md)",
+   "check": "same",
+   "value": "STOP(@notes.md)"
+  },
+  {
+   "name": "APPEND (append) states its job",
+   "pql": "APPEND(@notes.md)",
+   "check": "has",
+   "value": "Add this to the end of one file (name it with to=) as UTF-8,"
+  },
+  {
+   "name": "word append = APPEND",
+   "pql": "append(@notes.md)",
+   "check": "same",
+   "value": "APPEND(@notes.md)"
+  },
+  {
+   "name": "RAMP (ramp) states its job",
+   "pql": "RAMP(@notes.md)",
+   "check": "has",
+   "value": "Start with the smallest input that can show whether it works"
+  },
+  {
+   "name": "word ramp = RAMP",
+   "pql": "ramp(@notes.md)",
+   "check": "same",
+   "value": "RAMP(@notes.md)"
+  },
+  {
+   "name": "CHECKPOINT (checkpoint) states its job",
+   "pql": "CHECKPOINT(@notes.md)",
+   "check": "has",
+   "value": "Save partial results to a file as you go, after each piece t"
+  },
+  {
+   "name": "word checkpoint = CHECKPOINT",
+   "pql": "checkpoint(@notes.md)",
+   "check": "same",
+   "value": "CHECKPOINT(@notes.md)"
+  },
+  {
+   "name": "UTF8 (utf8) states its job",
+   "pql": "UTF8(@notes.md)",
+   "check": "has",
+   "value": "Read and write every text file as UTF-8. Don't save through "
+  },
+  {
+   "name": "word utf8 = UTF8",
+   "pql": "utf8(@notes.md)",
+   "check": "same",
+   "value": "UTF8(@notes.md)"
+  },
+  {
+   "name": "AREA (area) states its job",
+   "pql": "AREA(@notes.md)",
+   "check": "has",
+   "value": "Work only inside this area (the files, folders and code it n"
+  },
+  {
+   "name": "word area = AREA",
+   "pql": "area(@notes.md)",
+   "check": "same",
+   "value": "AREA(@notes.md)"
+  },
+  {
+   "name": "NEXT (next) states its job",
+   "pql": "NEXT(@notes.md)",
+   "check": "has",
+   "value": "Take the next step from the plan it names: read that plan fi"
+  },
+  {
+   "name": "word next = NEXT",
+   "pql": "next(@notes.md)",
+   "check": "same",
+   "value": "NEXT(@notes.md)"
+  },
+  {
+   "name": "ROOTFIX (root-fix) states its job",
+   "pql": "ROOTFIX(@notes.md)",
+   "check": "has",
+   "value": "Before fixing a failure, name what produces it and what else"
+  },
+  {
+   "name": "word root-fix = ROOTFIX",
+   "pql": "root-fix(@notes.md)",
+   "check": "same",
+   "value": "ROOTFIX(@notes.md)"
+  },
+  {
+   "name": "METHOD (by-method) states its job",
+   "pql": "METHOD(@notes.md)",
+   "check": "has",
+   "value": "Reason by a written method: name each step's kind of reasoni"
+  },
+  {
+   "name": "word by-method = METHOD",
+   "pql": "by-method(@notes.md)",
+   "check": "same",
+   "value": "METHOD(@notes.md)"
+  }
+ ]
+}

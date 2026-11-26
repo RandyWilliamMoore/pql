@@ -1,0 +1,15 @@
+-- Standing rules for a coding assistant, written in PQL. Compile with: pql examples/rules.pql
+USE "common.pql"
+-- VERB READ: Open and read this file (or source) in full now, before the next step, and work from what it says now, not from memory or an older copy of it. If it is missing or can't be read, say so; don't guess its contents.
+-- VERB YES: Stop and get the user's plain yes to this exact thing, at this moment, before doing it. An edit to a draft is not a yes.
+-- VERB BACKUP: Look at it first, say why the change is safe, and save a copy before changing, moving or deleting it.
+-- VERB LOG: Log the action to the work log under your own name only: what, why, and where any backup is.
+-- VERB ROOTFIX: Before fixing a failure, name what produces it and what else that cause hits. Fix that whole class with one rule; only if it is truly a one-off, fix just this case and say it is a one-off. Look for the members of the class nobody has tested yet and check them. Then say the fix level (this case, the class, or the cause) and what is left.
+-- VERB TEST: Write tests for it: normal cases, edge cases and failure cases.
+-- VERB UPKEEP: Keep this current as the work goes: in the same turn anything it shows changes, update it, with honest status. It stays the one place this is kept, not a copy and not someone's head. Stale is wrong, so fix stale entries the moment you see them.
+K1 ⊢ □ READ["the task"] ▷ DO["ask one question if the task is unclear"]
+K2 ⊢ "a file is deleted or moved" ⇒ □ YES ▷ BACKUP ▷ LOG
+K3 ⊢ ¬ DO["guess a file's contents"] ▷ READ["the file first"]
+K4 ⊢ "tests fail" ⇒ □ ROOTFIX ▷ TEST ▷ DO["run the whole suite before saying it works"]
+K5 ⊢ "a change is done" ⇒ □ FINISH ▷ UPKEEP["keep NOTES.md current"]
+K7 ⊢ □ DO["small inputs first"] ▷ ¬ DO["poll a running test"]
